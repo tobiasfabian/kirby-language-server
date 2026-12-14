@@ -5,7 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { extend } from '../src/blueprints.js';
-import { collectionSignature, controllerVariables, findAsset, findDocroot, findSites, listBlueprints, listCollections, listControllers, listDocroot, listSnippets, listTemplates, listTranslations, readBlueprint, snippetProps, snippetVariables } from '../src/project.js';
+import { collectionSignature, controllerVariables, findAsset, findDocroot, findSites, listBlueprints, listCollections, listControllers, listDocroot, listPluginOptions, listSnippets, listTemplates, listTranslations, readBlueprint, snippetProps, snippetVariables } from '../src/project.js';
 
 const project = fileURLToPath(new URL('./fixtures/project', import.meta.url));
 const site = path.join(project, 'public', 'site');
@@ -41,6 +41,10 @@ test('lists collections from the folder, plugins and the config', () => {
 	assert.equal(collections.get('contact-forms')?.source, 'plugin');
 	assert.equal(collections.get('contact-forms')?.line, lineOf(path.join(site, 'plugins/site-contact/index.php'), `'contact-forms'`));
 	assert.equal(collections.get('team')?.source, 'config');
+});
+
+test('lists the options of plugins', () => {
+	assert.deepEqual(listPluginOptions(site).map(({ plugin, key, value, line }) => ({ plugin, key, value, line })), [{ plugin: 'site.contact', key: 'cache', value: 'true', line: 5 }]);
 });
 
 test('ignores API collections and keys inside closures', () => {

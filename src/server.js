@@ -15,9 +15,10 @@ import {
 	TextDocumentSyncKind,
 } from 'vscode-languageserver/node';
 import { TextDocument } from 'vscode-languageserver-textdocument';
-import { blueprintFields, blueprintReferences, extend, extendsContext, fieldDefinitions, fieldKeyAt, fieldKeyOffset, fieldTypeAt, optionValues, templatePlace, fieldMethods, fieldProperties, fieldReferences, fieldsetReferences, fieldTypes, fittingMethods, isFieldType, listItemContext, literalValues, propertyContext, referenceAt, templateSlots, typeContext, valueContext } from './blueprints.js';
+import { blueprintFields, blueprintReferences, extend, extendsContext, fieldDefinitions, fieldKeyAt, fieldKeyOffset, fieldTypeAt, iconContext, iconNames, translationContext, optionValues, templatePlace, fieldMethods, fieldProperties, fieldReferences, fieldsetReferences, fieldTypes, fittingMethods, isFieldType, listItemContext, literalValues, propertyContext, referenceAt, templateSlots, typeContext, valueContext } from './blueprints.js';
+import { configKeyContext, isConfigFile, optionsAt } from './config.js';
 import { completionContext, fieldContext, fieldMethodContext, findCalls, memberAt, nameAt, propsContext, variableAt, variableContext } from './calls.js';
-import { classInfo, classMethods, closureInfo, collectionSignature, controllerVariables, findAsset, findSites, listBlueprints, listCollections, listControllers, listDocroot, listMethods, listModels, listSnippets, listStubs, listTemplates, listTranslations, readBlueprint, snippetProps, snippetVariables } from './project.js';
+import { classInfo, classMethods, closureInfo, collectionSignature, controllerVariables, findAsset, findSites, listBlueprints, listCollections, listControllers, listDocroot, listMethods, listModels, listPluginOptions, listSnippets, listStubs, listTemplates, listTranslations, readBlueprint, snippetProps, snippetVariables } from './project.js';
 import { chainAt, classOf, hasFields, queryContext, queryMethods, queryNameAt } from './query.js';
 import { isInPhp, phpOnly, undefinedVariables } from './variables.js';
 
@@ -109,6 +110,118 @@ function typeCompletion(document, position) {
 		filterText: name,
 		textEdit: { range, newText: name },
 	}));
+}
+
+/**
+ * Completion for `icon: ` in a blueprint: the icons of the Panel, the default of the field's type marked
+ * @param {TextDocument} document
+ * @param {{ line: number, character: number }} position
+ * @param {string} site
+ */
+function iconCompletion(document, position, site) {
+	const text = document.getText();
+	const offset = document.offsetAt(position);
+	const context = iconContext(text, offset);
+
+	if (context === null) {
+		return null;
+	}
+
+	const field = valueContext(text, offset, partialName(document, site));
+	const fallback = field === null ? undefined : fieldProperties(typeOfField(field, site))?.find(({ name }) => name === 'icon')?.default;
+	const range = { start: document.positionAt(context.start), end: position };
+
+	return iconNames().map((name) => ({
+		label: name,
+		kind: CompletionItemKind.Value,
+		detail: name === fallback ? 'default' : undefined,
+		documentation: { kind: MarkupKind.Markdown, value: '[Panel icons](https://getkirby.com/docs/reference/panel/icons)' },
+		filterText: name,
+		textEdit: { range, newText: name },
+	}));
+}
+
+/**
+ * Completion for a translation key where Kirby translates a blueprint's string
+ * (`label: `, `help: `, `"*": ` …): the project's keys, then Kirby's
+ * @param {TextDocument} document
+ * @param {{ line: number, character: number }} position
+ * @param {string} site
+ */
+function translationCompletion(document, position, site) {
+	const context = translationContext(document.getText(), document.offsetAt(position));
+
+	if (context === null) {
+		return null;
+	}
+
+	const range = { start: document.positionAt(context.start), end: position };
+
+	return [...entriesOf(site, 'translation')].map(([name, entry]) => ({
+		label: name,
+		kind: CompletionItemKind.Text,
+		detail: textsOf(entry, site)[0]?.[1],
+		documentation: { kind: MarkupKind.Markdown, value: describe('translation', name, entry, site) },
+		filterText: name,
+		sortText: (entry.source === 'kirby' ? '1' : '0') + name,
+		textEdit: { range, newText: name },
+	}));
+}
+
+/**
+ * Completion for a key in a config file (`site/config/config.php`, `env.php` …):
+ * Kirby's options at the top and in their arrays (`'panel' => ['▮`), and the options of
+ * plugins as `'vendor.name.option'` or in `'vendor.name' => ['▮`. Keys already set are left out.
+ * @param {TextDocument} document
+ * @param {{ line: number, character: number }} position
+ * @param {string} site
+ */
+function configCompletion(document, position, site) {
+	if (isConfigFile(fileURLToPath(document.uri), site) === false) {
+		return null;
+	}
+
+	const context = configKeyContext(document.getText(), document.offsetAt(position));
+
+	if (context === null) {
+		return null;
+	}
+
+	const range = { start: document.positionAt(context.start), end: position };
+	const docs = context.path.length === 0 ? undefined : optionsAt([])?.[context.path[0]]?.docs;
+	const kirby = Object.entries(optionsAt(context.path) ?? {}).map(([name, option]) => ({
+		name,
+		type: option.type,
+		default: option.default,
+		deprecated: option.deprecated,
+		markdown: [
+			option.description,
+			option.deprecated === undefined ? undefined : `Deprecated: ${option.deprecated}`,
+			(option.docs ?? docs) === undefined ? undefined : `[Kirby docs](https://getkirby.com/docs/reference/system/options/${option.docs ?? docs})`,
+		].filter(Boolean).join('\n\n'),
+	}));
+
+	const pluginOptions = cached('plugin-options:' + site, () => listPluginOptions(site));
+	const plugins = pluginOptions
+		.filter(({ plugin }) => context.path.length === 0 || (context.path.length === 1 && context.path[0] === plugin))
+		.map((option) => ({
+			name: context.path.length === 0 ? `${option.plugin}.${option.key}` : option.key,
+			default: option.value,
+			markdown: `plugin ${option.plugin.replace('.', '/')} · ${path.relative(path.dirname(site), option.file)}`,
+		}));
+
+	return [...kirby, ...plugins]
+		.filter(({ name }) => context.present.includes(name) === false)
+		.map((option, index) => ({
+			label: option.name,
+			kind: CompletionItemKind.Property,
+			detail: [option.type, option.default === undefined ? undefined : `= ${shorten(option.default)}`].filter(Boolean).join(' ') || undefined,
+			documentation: { kind: MarkupKind.Markdown, value: option.markdown },
+			tags: option.deprecated === undefined ? [] : [CompletionItemTag.Deprecated],
+			filterText: option.name,
+			sortText: (option.deprecated === undefined ? '0' : '1') + String(index).padStart(3, '0'),
+			textEdit: { range, newText: option.name },
+		}));
 }
 
 /**
@@ -1858,11 +1971,17 @@ connection.onCompletion(({ textDocument, position }) => {
 		const templates = templateCompletion(document, position, site);
 		const values = valueCompletion(document, position, site);
 		const both = templates === null && values === null ? null : [...templates ?? [], ...values ?? []];
-		const items = typeCompletion(document, position) ?? queryCompletion(document, position, site) ?? extendsCompletion(document, position, site) ?? both ?? listItemCompletion(document, position, site) ?? propertyCompletion(document, position, site);
+		const items = typeCompletion(document, position) ?? iconCompletion(document, position, site) ?? translationCompletion(document, position, site) ?? queryCompletion(document, position, site) ?? extendsCompletion(document, position, site) ?? both ?? listItemCompletion(document, position, site) ?? propertyCompletion(document, position, site);
 
 		if (items !== null) {
 			return items;
 		}
+	}
+
+	const config = site ? configCompletion(document, position, site) : null;
+
+	if (config !== null) {
+		return config;
 	}
 
 	const fields = site ? fieldMethodCompletion(document, position, site) ?? fieldCompletion(document, position, site) ?? variableCompletion(document, position, site) : null;

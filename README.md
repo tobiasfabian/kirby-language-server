@@ -14,12 +14,15 @@ In PHP files:
 - **Field names** after `$page->`, `$site->`, `$block->` and `$this->` (in a model): the fields of the blueprint that store content (from tabs, columns, groups and what they extend; no lists or info fields), inserted as `name()`. `$page` in a template, controller or model is the page of that template (`pages/default` without a blueprint of its own), `$block` in `snippets/blocks/<type>.php` that block, `$site` the site. In other snippets `$page` offers the fields of all page blueprints.
 - **Methods** after `$page->`, `$site->` and `$block->`: those plugins and the config register (`pageMethods`, `siteMethods`, `blockMethods`) with their signature and docblock, and in a template or controller the methods of the page's model (`site/models` or a plugin's `pageModels`). PHP's own language server knows neither, which is why projects keep `*-methods.stub.php` files.
 - **Field methods** after a field, `$page->cover()->`: Kirby's field methods, those that fit the field's type first (`toFile()` for a `filepicker`, `toBlocks()` for `blocks` …), and those of plugins and the config (`fieldMethods`)
+- **Config options** in `site/config/config.php`, `config.{host}.php` and `env.php`: at a key of the returned array, Kirby 6's options (`debug`, `panel`, `thumbs` …) and in their arrays their own (`'panel' => ['install'`), with type, default, description and a link to the docs; and the options plugins register, as `'vendor.name.option'` or in `'vendor.name' => [`. Keys already set are left out. Kirby's options are listed in `src/config-options.js` from the docs.
 - **Controller variables** in templates: after `$`, what the template's controllers return (the `site` controller, then the template's own; for `project.json.php` the `project.json` controller if there is one), and Kirby's `$page`, `$site`, `$kirby`, `$pages`. Hover and Jump to Definition lead to the controller.
 
 In blueprints (`src/blueprints.js`):
 
 - **`type:`**: Kirby 6 field types, with `pages`, `files` and `users` as deprecated aliases; hover links a type to its docs
 - **Field options**: at a key of a field (also at the top of a field partial like `fields/writer.yml`), the options of its type (from `type`, what it `extends`, or its name), with type, default and description, without those it already has. They are read from Kirby 6's field classes into `src/field-properties.json`. In the value of a boolean option, `true`, `false` and (if it may be empty) `null`, the default marked; for `theme` of an `info` field its themes (listed in `src/blueprints.js` from the docs).
+- **Icons**: `icon: ` (of a field, tab, section, fieldset, `image` or an option of `toggles`) offers the Panel's icons, read from Kirby 6's icon sprite into `src/icons.json`; the default of the field's type is marked (`calendar` for a `date` field).
+- **Translation keys** in `label`, `title`, `help`, `placeholder`, `before`, `after`, `empty`, `text` and `info`, and as `"*"` of a language map (`label: { "*": … }`): Kirby 6 looks a string up as a translation key first, so the keys of the project (with their text) and then Kirby's are offered. Not for a field called `label`, nor once the value has spaces.
 - **`extends:`** and the shorthand `seo: fields/seo` in `fields`, `tabs` and `sections`: the blueprints from `site/blueprints`, plugins, the config and Kirby, those of the fitting folder first
 - **Template names** in `template`, `templates`, `templatesIgnore` and `create` of a `pagelist`, `template` of a `filelist`, `uploads` of a `filepicker` or `textarea`, and `options: changeTemplate`
 - **Field references** (Kirby 6): in a list of `fields` in tabs and columns, the fields defined at the top of the blueprint. Jump to Definition leads to the definition.
@@ -61,14 +64,17 @@ The extension needs Node.js 18 or newer. It looks for `node` through the login s
 - `npm run dev`: rebuilds the server on every change
 - `npm test`: unit tests for `src/` and a test that talks to the built server over stdio (`npm run build` first)
 - `npm run lint`: ESLint
-- `npm run read-kirby -- path/to/kirby`: reads the options of each field type, Kirby's field methods and the methods of the classes queries use from a Kirby 6 checkout into `src/field-properties.json`, `src/field-methods.json` and `src/query-classes.json`
+- `npm run read-kirby -- path/to/kirby`: reads the options of each field type, Kirby's field methods, the methods of the classes queries use and the Panel's icons from a Kirby 6 checkout into `src/field-properties.json`, `src/field-methods.json`, `src/query-classes.json` and `src/icons.json`
 
 ```
 src/
 ├── blueprints.js positions in blueprints, field types and options, extends, template names
 ├── field-methods.json Kirby's field methods (generated)
 ├── field-properties.json options of each field type (generated)
+├── icons.json    the Panel's icons (generated)
 ├── calls.js      finds snippet(), collection(), t(), template() calls and file paths
+├── config.js     config files: where an option's key goes
+├── config-options.js Kirby's config options, from the docs
 ├── php.js        reads what plugins and the config register
 ├── project.js    reads snippets, collections, translations, blueprints, templates, controllers, methods, models and the docroot
 ├── query.js      Kirby's query language: where a query is, the chain at the cursor
@@ -76,7 +82,7 @@ src/
 ├── server.js     the language server
 └── variables.js  the PHP code of a file, and variables a template uses but doesn't define
 scripts/
-└── read-kirby.mjs writes the field options and methods from Kirby's source
+└── read-kirby.mjs writes the field options, methods and icons from Kirby's source
 Kirby.novaextension/
 ├── extension.json
 ├── Scripts/main.js   finds node and starts the server

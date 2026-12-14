@@ -7,6 +7,8 @@
  *   (in the classes or their mixins).
  * - src/field-methods.json: the field methods (`toFile()`, `kirbytext()` …)
  *   from the `FieldMethods` trait.
+ * - src/query-classes.json: the methods and return types of the classes queries use.
+ * - src/icons.json: the names of the Panel's icons, from its sprite `panel/public/img/icons.svg`.
  *
  *   node scripts/read-kirby.mjs path/to/kirby
  */
@@ -390,3 +392,9 @@ function queryMethods(key) {
 const classes = Object.fromEntries(Object.keys(QUERY_CLASSES).map((key) => [key, queryMethods(key)]));
 write('query-classes.json', { kirby: version, items: ITEMS, classes });
 console.log(`Wrote ${Object.keys(classes).length} query classes of Kirby ${version} to src/query-classes.json`);
+
+// Icons of the Panel: the symbols of its sprite (`dist` in a release, `public` in the repository)
+const sprite = ['public', 'dist'].map((folder) => path.join(kirby, 'panel', folder, 'img', 'icons.svg')).find((file) => fs.existsSync(file));
+const icons = [...read(sprite).matchAll(/<symbol\b[^>]*\bid="icon-([\w-]+)"/g)].map(([, name]) => name);
+write('icons.json', { kirby: version, icons });
+console.log(`Wrote ${icons.length} icons of Kirby ${version} to src/icons.json`);
