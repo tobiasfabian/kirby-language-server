@@ -325,10 +325,11 @@ export function isFieldType(name) {
 	return FIELD_TYPES.includes(name) === true || ALIASES[name] !== undefined;
 }
 
-// Where a field takes template names: field type → key → folder of the blueprints
+// Where a field takes template names: field type → key → folder of the blueprints.
+// Kirby 6.0.1 calls them `blueprints`/`blueprint`; `template(s)` are aliases.
 const TEMPLATE_KEYS = {
-	pagelist: { create: 'pages', template: 'pages', templates: 'pages', templatesIgnore: 'pages' },
-	filelist: { template: 'files' },
+	pagelist: { create: 'pages', blueprints: 'pages', template: 'pages', templates: 'pages', templatesIgnore: 'pages' },
+	filelist: { blueprint: 'files', template: 'files' },
 	filepicker: { uploads: 'files' },
 	textarea: { uploads: 'files' },
 };
@@ -366,9 +367,10 @@ function fieldTypeOf(map, path, find) {
 }
 
 /**
- * Finds where a blueprint names templates: `template`, `templates`, `templatesIgnore`
- * and `create` of a `pagelist`, `template` of a `filelist`, `uploads` of a `filepicker`
- * or `textarea`, and `options: changeTemplate` (templates of the blueprint's own kind)
+ * Finds where a blueprint names templates: `blueprints` (also `except` in it), its aliases
+ * `template` and `templates`, `templatesIgnore` and `create` of a `pagelist`, `blueprint`
+ * (or `template`) of a `filelist`, `uploads` of a `filepicker` or `textarea`, and
+ * `options: changeTemplate` (templates of the blueprint's own kind)
  * @param {string} text
  * @param {(name: string) => Record<string, any> | null} find the content of a blueprint by name, for `extends`
  * @param {'pages' | 'files'} [own] whether the blueprint is for pages or files
@@ -414,7 +416,11 @@ export function templateSlots(text, find, own = 'pages') {
 			}
 
 			if (key === 'uploads' && isMap(pair.value) === true) {
-				add(pair.value.get('template', true), folder);
+				// `template` is an alias of `blueprint`
+				add(pair.value.get('blueprint', true) ?? pair.value.get('template', true), folder);
+			} else if (key === 'blueprints' && isMap(pair.value) === true) {
+				// `blueprints: { except: [error] }` lists all others
+				addAll(pair.value.get('except', true), folder);
 			} else {
 				addAll(pair.value, folder);
 			}

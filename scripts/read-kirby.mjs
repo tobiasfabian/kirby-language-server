@@ -1,10 +1,9 @@
 /**
  * Reads from Kirby 6's source what the server offers:
  *
- * - src/field-properties.json: the options of each field type. The options of a
- *   field are the parameters of its class's constructor and those of its parents;
- *   their descriptions and defaults come from the properties of the same name
- *   (in the classes or their mixins).
+ * - src/field-properties.json: the options of each field type: the properties its
+ *   class, its mixins and its parents mark with `#[Prop]`, with their docblocks
+ *   and defaults.
  * - src/field-methods.json: the field methods (`toFile()`, `kirbytext()` …)
  *   from the `FieldMethods` trait.
  * - src/query-classes.json: the methods and return types of the classes queries use.
@@ -63,116 +62,121 @@ function splitTopLevel(code) {
 }
 
 /**
- * The text of a docblock without stars and tags
+ * The text of a docblock without stars, tags and the code examples Kirby 6 adds
+ * (```php … ```), which would end up in one line
  * @param {string} docblock
  */
 function description(docblock) {
-	return docblock
-		.split('\n')
-		.map((line) => line.replace(/^\s*\*\s?/, '').trim())
+	const lines = docblock.split('\n').map((line) => line.replace(/^\s*\*\s?/, '').trim());
+	const example = lines.findIndex((line) => line.startsWith('```'));
+
+	return (example === -1 ? lines : lines.slice(0, example))
 		.filter((line) => line !== '' && line.startsWith('@') === false)
 		.join(' ');
 }
 
 /**
- * The file of a class or trait of Kirby\Form
+ * The file of a class or trait of Kirby\Form. A trait is looked for in Mixin/ first:
+ * `Mixin\Fields` is not the class `Kirby\Form\Fields`.
  * @param {string} name
+ * @param {boolean} trait
  */
-function fileOf(name) {
-	return [
-		path.join(src, 'Form', 'Field', name + '.php'),
-		path.join(src, 'Form', name + '.php'),
-		path.join(src, 'Form', 'Mixin', name + '.php'),
-	].find((file) => fs.existsSync(file)) ?? null;
+function fileOf(name, trait) {
+	const folders = trait ? ['Mixin', 'Field', ''] : ['Field', '', 'Mixin'];
+
+	return folders.map((folder) => path.join(src, 'Form', folder, name + '.php')).find((file) => fs.existsSync(file)) ?? null;
 }
 
 /**
- * Reads a class or trait: its parent, traits, constructor parameters and properties
+ * Reads a class or trait: its parent, traits and the props it declares
+ * (properties marked `#[Prop]`)
  * @param {string} name
+ * @param {boolean} [trait]
  */
-function parse(name) {
-	const file = fileOf(name);
+function parse(name, trait = false) {
+	const file = fileOf(name, trait);
 
 	if (file === null) {
-		return { parent: null, traits: [], params: [], properties: new Map() };
+		return { parent: null, traits: [], props: [] };
 	}
 
 	const code = read(file);
-	const constructor = code.match(/function __construct\(([\s\S]*?)\)\s*\{/)?.[1] ?? '';
-	const params = splitTopLevel(constructor)
-		.filter((param) => param.includes('...') === false)
-		.map((param) => param.match(/^(?:#\[[^\]]*\]\s*)*(?:(?:public|protected|private)\s+)?([^\s$]+)\s+\$(\w+)(?:\s*=\s*(.+))?$/s))
-		.filter((match) => match !== null)
-		.map(([, type, param, value]) => ({ name: param, type, default: value?.trim() }));
+	const props = [];
+	const declaration = /(?:\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*)?((?:#\[(?:[^[\]]|\[[^\]]*\])*\]\s*)*)(?:protected|public)\s+(?!static\b)([^\s$(]+)\s+\$(\w+)(?:\s*=\s*([^;]+))?;/g;
 
-	const properties = new Map();
-	const declaration = /(?:\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*)?(?:#\[[^\]]*\]\s*)*(?:protected|public)\s+(?:static\s+)?[^\s$(]+\s+\$(\w+)(?:\s*=\s*([^;]+))?;/g;
+	for (const [, docblock, attributes, type, prop, value] of code.matchAll(declaration)) {
+		const attribute = attributes.match(/#\[Prop\b(?:\(((?:[^()]|\([^()]*\))*)\))?\]/);
 
-	for (const [, docblock, property, value] of code.matchAll(declaration)) {
-		properties.set(property, { description: docblock === undefined ? '' : description(docblock), default: value?.trim() });
+		if (attribute !== null) {
+			const text = docblock === undefined ? '' : description(docblock);
+
+			props.push({
+				name: prop,
+				type,
+				// `default:` of the attribute is only for the docs, e.g. when the property is set later
+				default: value?.trim() ?? attribute[1]?.match(/\bdefault:\s*([^,]+)/)?.[1].trim(),
+				description: text,
+			});
+
+			// Other names the prop can be set with: `template` and `templates` for `blueprints`
+			for (const [, alias] of (attribute[1]?.match(/\baliases:\s*\[([^\]]*)\]/)?.[1] ?? '').matchAll(/'(\w+)'/g)) {
+				props.push({ name: alias, type, description: `Alias of \`${prop}\`${text === '' ? '' : ': ' + text}` });
+			}
+		}
 	}
 
 	return {
 		parent: code.match(/\bclass\s+\w+\s+extends\s+(\w+)/)?.[1] ?? null,
 		traits: [...code.matchAll(/^\s*use\s+(?:Mixin\\)?(\w+);/gm)].map(([, trait]) => trait),
-		params,
-		properties,
+		props,
 	};
 }
 
 /**
- * The properties of a class and its traits (and theirs)
- * @param {ReturnType<typeof parse>} parsed
- * @param {Map<string, { description: string, default?: string }>} into
- */
-function collectProperties(parsed, into) {
-	for (const [name, property] of parsed.properties) {
-		const known = into.get(name);
-
-		// A subclass may only set the default; the description is in the parent or a mixin
-		into.set(name, {
-			description: known?.description || property.description,
-			default: known?.default ?? property.default,
-		});
-	}
-
-	for (const trait of parsed.traits) {
-		collectProperties(parse(trait), into);
-	}
-}
-
-/**
- * The options of a field class: its constructor parameters, then those of its parents
+ * The options of a field class: the props of the class and its traits, then those
+ * of its parents. A subclass may redeclare a prop to change its default; its
+ * description is then in the parent or a mixin.
  * @param {string} name
  */
 function optionsOf(name) {
-	const options = [];
-	const properties = new Map();
+	const options = new Map();
+
+	const collect = (parsed) => {
+		for (const prop of parsed.props) {
+			const known = options.get(prop.name);
+
+			options.set(prop.name, {
+				name: prop.name,
+				type: known?.type ?? prop.type,
+				default: known === undefined ? prop.default : known.default ?? prop.default,
+				description: known?.description || prop.description,
+			});
+		}
+
+		for (const trait of parsed.traits) {
+			collect(parse(trait, true));
+		}
+	};
 
 	for (let current = name; current !== null;) {
 		const parsed = parse(current);
-		collectProperties(parsed, properties);
-
-		for (const param of parsed.params) {
-			if (param.name !== 'name' && options.some((option) => option.name === param.name) === false) {
-				options.push(param);
-			}
-		}
-
+		collect(parsed);
 		current = parsed.parent;
 	}
 
-	return options.map((option) => {
-		const property = properties.get(option.name);
-		const value = (option.default === undefined || option.default === 'null' ? property?.default : option.default)?.replace(/^'(.*)'$/s, '$1');
+	// `name` is the key of the field and `type` the field type itself
+	return [...options.values()]
+		.filter((option) => option.name !== 'name' && option.name !== 'type')
+		.map((option) => {
+			const value = option.default?.replace(/^'(.*)'$/s, '$1');
 
-		return {
-			name: option.name,
-			type: option.type,
-			...(value === undefined || value === 'null' ? {} : { default: value }),
-			...(property?.description ? { description: property.description } : {}),
-		};
-	});
+			return {
+				name: option.name,
+				type: option.type,
+				...(value === undefined || value === 'null' ? {} : { default: value }),
+				...(option.description ? { description: option.description } : {}),
+			};
+		});
 }
 
 // Field types and their classes, from Core::fields()

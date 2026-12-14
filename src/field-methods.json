@@ -1,11 +1,23 @@
 {
-	"kirby": "6.0.0-beta.1",
+	"kirby": "6.0.1",
 	"methods": [
+		{
+			"name": "bool",
+			"params": "bool $default = false",
+			"returns": "bool",
+			"description": "Alias of toBool()"
+		},
 		{
 			"name": "callback",
 			"params": "Closure $callback",
 			"returns": "mixed",
 			"description": "Applies the callback function to the field"
+		},
+		{
+			"name": "esc",
+			"params": "string $context = 'html'",
+			"returns": "static",
+			"description": "Alias of escape()"
 		},
 		{
 			"name": "escape",
@@ -20,6 +32,18 @@
 			"description": "Creates an excerpt of the field value without html or any other formatting."
 		},
 		{
+			"name": "float",
+			"params": "float $default = 0",
+			"returns": "float",
+			"description": "Alias of toFloat()"
+		},
+		{
+			"name": "h",
+			"params": "",
+			"returns": "static",
+			"description": "Alias of html()"
+		},
+		{
 			"name": "html",
 			"params": "",
 			"returns": "static",
@@ -30,6 +54,12 @@
 			"params": "",
 			"returns": "static",
 			"description": "Strips all block-level HTML elements from the field value, it can be safely placed inside of other inline elements without the risk of breaking the HTML structure."
+		},
+		{
+			"name": "int",
+			"params": "int $default = 0",
+			"returns": "int",
+			"description": "Alias of toInt()"
 		},
 		{
 			"name": "isEmpty",
@@ -80,10 +110,28 @@
 			"description": "Converts the field content from inline Markdown/Kirbytext to valid HTML"
 		},
 		{
+			"name": "kt",
+			"params": "array $options = []",
+			"returns": "static",
+			"description": "Alias of kirbytext()"
+		},
+		{
+			"name": "kti",
+			"params": "array $options = []",
+			"returns": "static",
+			"description": "Alias of kirbytextInline()"
+		},
+		{
 			"name": "length",
 			"params": "",
 			"returns": "int",
 			"description": "Returns the length of the field content"
+		},
+		{
+			"name": "link",
+			"params": "string|array|null $attr1 = null, array|null $attr2 = null",
+			"returns": "string",
+			"description": "Alias of toLink()"
 		},
 		{
 			"name": "lower",
@@ -96,6 +144,12 @@
 			"params": "array $options = []",
 			"returns": "static",
 			"description": "Converts markdown to valid HTML"
+		},
+		{
+			"name": "md",
+			"params": "array $options = []",
+			"returns": "static",
+			"description": "Alias of markdown()"
 		},
 		{
 			"name": "nl2br",
@@ -146,6 +200,12 @@
 			"description": "Applies SmartyPants to the field"
 		},
 		{
+			"name": "sp",
+			"params": "",
+			"returns": "static",
+			"description": "Alias of smartypants()"
+		},
+		{
 			"name": "split",
 			"params": "string $separator = ','",
 			"returns": "array",
@@ -185,7 +245,7 @@
 			"name": "toEnum",
 			"params": "string $enum",
 			"returns": "BackedEnum|null",
-			"description": "Converts the value to a case of the given enum $field->toEnum(MyEnum::class)"
+			"description": "Converts the value to a case of the given enum"
 		},
 		{
 			"name": "toFile",
@@ -284,6 +344,12 @@
 			"description": "Converts the field content to uppercase"
 		},
 		{
+			"name": "v",
+			"params": "string $validator, ...$arguments",
+			"returns": "bool",
+			"description": "Alias of isValid()"
+		},
+		{
 			"name": "widont",
 			"params": "",
 			"returns": "static",
@@ -296,6 +362,12 @@
 			"description": "Returns the number of words in the text"
 		},
 		{
+			"name": "x",
+			"params": "",
+			"returns": "static",
+			"description": "Alias of xml()"
+		},
+		{
 			"name": "xml",
 			"params": "",
 			"returns": "static",
@@ -306,78 +378,6 @@
 			"params": "",
 			"returns": "array",
 			"description": "Parses yaml in the field content and returns an array"
-		},
-		{
-			"name": "bool",
-			"params": "bool $default = false",
-			"returns": "bool",
-			"description": "Alias of toBool()"
-		},
-		{
-			"name": "esc",
-			"params": "string $context = 'html'",
-			"returns": "static",
-			"description": "Alias of escape()"
-		},
-		{
-			"name": "float",
-			"params": "float $default = 0",
-			"returns": "float",
-			"description": "Alias of toFloat()"
-		},
-		{
-			"name": "h",
-			"params": "",
-			"returns": "static",
-			"description": "Alias of html()"
-		},
-		{
-			"name": "int",
-			"params": "int $default = 0",
-			"returns": "int",
-			"description": "Alias of toInt()"
-		},
-		{
-			"name": "kt",
-			"params": "array $options = []",
-			"returns": "static",
-			"description": "Alias of kirbytext()"
-		},
-		{
-			"name": "kti",
-			"params": "array $options = []",
-			"returns": "static",
-			"description": "Alias of kirbytextInline()"
-		},
-		{
-			"name": "link",
-			"params": "string|array|null $attr1 = null, array|null $attr2 = null",
-			"returns": "string",
-			"description": "Alias of toLink()"
-		},
-		{
-			"name": "md",
-			"params": "array $options = []",
-			"returns": "static",
-			"description": "Alias of markdown()"
-		},
-		{
-			"name": "sp",
-			"params": "",
-			"returns": "static",
-			"description": "Alias of smartypants()"
-		},
-		{
-			"name": "v",
-			"params": "string $validator, ...$arguments",
-			"returns": "bool",
-			"description": "Alias of isValid()"
-		},
-		{
-			"name": "x",
-			"params": "",
-			"returns": "static",
-			"description": "Alias of xml()"
 		}
 	]
 }

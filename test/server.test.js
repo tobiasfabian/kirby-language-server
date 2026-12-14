@@ -368,7 +368,7 @@ test('completes the options of a field', async () => {
 	assert.ok(labels.includes('uploads'));
 	assert.ok(labels.includes('label'));
 	assert.equal(labels.includes('extends'), false);
-	assert.equal(items.find((item) => item.label === 'multiple').detail, 'bool|null = true');
+	assert.equal(items.find((item) => item.label === 'multiple').detail, 'bool = true');
 	assert.equal(items.find((item) => item.label === 'multiple').textEdit.newText, 'multiple: ');
 });
 
@@ -434,7 +434,7 @@ test('completes true, false and null for an option', async () => {
 	send({ method: 'textDocument/didOpen', params: { textDocument: { uri, languageId: 'yaml', version: 1, text } } });
 
 	const translate = await request('textDocument/completion', { textDocument: { uri }, position: at('translate: ') });
-	assert.deepEqual(translate.map((item) => [item.label, item.detail]), [['true', 'default'], ['false', undefined], ['null', undefined]]);
+	assert.deepEqual(translate.map((item) => [item.label, item.detail]), [['true', 'default'], ['false', undefined]]);
 
 	const counter = await request('textDocument/completion', { textDocument: { uri }, position: at('counter: f') });
 	assert.equal(counter[0].textEdit.range.start.character, 13);
@@ -867,8 +867,9 @@ test('completes the keys at the top of a field partial', async () => {
 	assert.ok(keys.includes('multiple') && keys.includes('uploads'));
 	assert.equal(keys.includes('label'), false);
 
+	// search is typed bool in Kirby 6.0.1, so null isn't offered
 	const values = await request('textDocument/completion', { textDocument: { uri }, position: { line: 3, character: 8 } });
-	assert.deepEqual(values.map((item) => item.label), ['true', 'false', 'null']);
+	assert.deepEqual(values.map((item) => item.label), ['true', 'false']);
 });
 
 test('links a field type to its docs on hover', async () => {

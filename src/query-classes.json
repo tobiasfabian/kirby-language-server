@@ -1,5 +1,5 @@
 {
-	"kirby": "6.0.0-beta.1",
+	"kirby": "6.0.1",
 	"items": {
 		"Pages": "Page",
 		"Files": "File",
@@ -37,7 +37,7 @@
 			{
 				"name": "blueprints",
 				"params": "string $type = 'pages'",
-				"returns": "array",
+				"returns": "list<string>",
 				"type": null,
 				"description": "Returns all available blueprints for this installation",
 				"file": "src/Cms/App.php"
@@ -117,7 +117,7 @@
 			{
 				"name": "controller",
 				"params": "string $name, array $arguments = [], string $contentType = 'html'",
-				"returns": "array",
+				"returns": "array<string,",
 				"type": null,
 				"description": "Calls a page controller by name and with the given arguments",
 				"file": "src/Cms/App.php"
@@ -133,7 +133,7 @@
 			{
 				"name": "coreI18nStrings",
 				"params": "string $code",
-				"returns": "array",
+				"returns": "array<string,",
 				"type": null,
 				"description": "Returns the translation strings that Kirby itself defines for the given code. Every shipped translation is generated from the English one, so that is always the complete set, plus whatever extensions register for English and for the code itself.",
 				"file": "src/Cms/AppTranslations.php"
@@ -175,7 +175,7 @@
 				"params": "string $file",
 				"returns": "string",
 				"type": null,
-				"description": "Replaces absolute file paths with placeholders such as {kirby_folder}, {site_folder} or {index_folder} to avoid exposing too many details about the filesystem and keeping error responses short and readable in debug mode.",
+				"description": "Replaces absolute file paths with placeholders such as `{kirby}`, `{site}` or `{index}` to avoid exposing too many details about the filesystem and keeping error responses short and readable in debug mode.",
 				"file": "src/Cms/AppErrors.php"
 			},
 			{
@@ -183,7 +183,7 @@
 				"params": "mixed $preset = [], array $props = []",
 				"returns": "BaseEmail",
 				"type": null,
-				"description": "Returns the Email singleton",
+				"description": "Creates a new email from a preset and/or props and sends it (unless in debug mode)",
 				"file": "src/Cms/App.php"
 			},
 			{
@@ -303,7 +303,7 @@
 				"params": "string|null $languageCode = null",
 				"returns": "string|null",
 				"type": null,
-				"description": "Returns the current language code",
+				"description": "Returns the code of a language by code or shortcut (`default`, `current`); defaults to the current language",
 				"file": "src/Cms/App.php"
 			},
 			{
@@ -413,7 +413,7 @@
 			{
 				"name": "plugins",
 				"params": "array|null $plugins = null",
-				"returns": "array",
+				"returns": "array<string,",
 				"type": null,
 				"description": "Loads and returns all plugins in the site/plugins directory Loading only happens on the first call.",
 				"file": "src/Cms/AppPlugins.php"
@@ -711,7 +711,7 @@
 			{
 				"name": "blueprints",
 				"params": "string|null $inField = null",
-				"returns": "array",
+				"returns": "list<array<string,",
 				"type": null,
 				"description": "Returns an array with all blueprints that are available",
 				"file": "src/Cms/ModelWithContent.php"
@@ -799,17 +799,9 @@
 			{
 				"name": "createContent",
 				"params": "array $content = []",
-				"returns": "array",
+				"returns": "array<string,",
 				"type": null,
 				"description": "Creates the content for a new model by merging the given values with the defaults from the model's blueprint and converting all of them to their storable values",
-				"file": "src/Cms/ModelWithContent.php"
-			},
-			{
-				"name": "createDefaultContent",
-				"params": "",
-				"returns": "array",
-				"type": null,
-				"description": "Creates default content for the model, by using our Form class to generate the defaults, based on the model's blueprint setup.",
 				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
@@ -1103,7 +1095,7 @@
 			{
 				"name": "inventory",
 				"params": "",
-				"returns": "array",
+				"returns": "Inventory",
 				"type": null,
 				"description": "Creates an inventory of all files and children in the site directory",
 				"file": "src/Cms/Site.php"
@@ -1123,14 +1115,6 @@
 				"type": null,
 				"description": "Checks if the site is accessible to the current user",
 				"file": "src/Cms/Site.php"
-			},
-			{
-				"name": "isLocked",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the model is locked for the current user",
-				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
 				"name": "isValid",
@@ -1241,14 +1225,6 @@
 				"returns": "mixed",
 				"type": null,
 				"description": "Creates a string query, starting from the model",
-				"file": "src/Cms/ModelWithContent.php"
-			},
-			{
-				"name": "readContent",
-				"params": "string|null $languageCode = null",
-				"returns": "array",
-				"type": null,
-				"description": "Read the content from the content file",
 				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
@@ -1410,14 +1386,6 @@
 				"type": null,
 				"description": "Checks if any content of the site has been modified after the given unix timestamp This is mainly used to auto-update the cache",
 				"file": "src/Cms/Site.php"
-			},
-			{
-				"name": "writeContent",
-				"params": "array $data, string|null $languageCode = null",
-				"returns": "bool",
-				"type": null,
-				"description": "Low level data writer method to store the given data on disk or anywhere else",
-				"file": "src/Cms/ModelWithContent.php"
 			}
 		],
 		"Page": [
@@ -1584,17 +1552,9 @@
 			{
 				"name": "createContent",
 				"params": "array $content = []",
-				"returns": "array",
+				"returns": "array<string,",
 				"type": null,
 				"description": "Creates the content for a new model by merging the given values with the defaults from the model's blueprint and converting all of them to their storable values",
-				"file": "src/Cms/ModelWithContent.php"
-			},
-			{
-				"name": "createDefaultContent",
-				"params": "",
-				"returns": "array",
-				"type": null,
-				"description": "Creates default content for the model, by using our Form class to generate the defaults, based on the model's blueprint setup.",
 				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
@@ -1751,7 +1711,7 @@
 			},
 			{
 				"name": "go",
-				"params": "array $options = [], int $code = 302",
+				"params": "array $options = [], int $code = 302, bool $inherit = false",
 				"returns": "void",
 				"type": null,
 				"description": "Redirects to this page, wrapper for the `go()` helper",
@@ -1984,7 +1944,7 @@
 			{
 				"name": "inventory",
 				"params": "",
-				"returns": "array",
+				"returns": "Inventory",
 				"type": null,
 				"description": "Returns the inventory of files children and content files",
 				"file": "src/Cms/Page.php"
@@ -2002,7 +1962,7 @@
 				"params": "",
 				"returns": "bool",
 				"type": null,
-				"description": "Checks if the page is accessible to the current user This permission depends on the `read` option until v6",
+				"description": "Checks if the page is accessible to the current user This permission depends on the `read` option until v7",
 				"file": "src/Cms/Page.php"
 			},
 			{
@@ -2106,7 +2066,7 @@
 				"params": "",
 				"returns": "bool",
 				"type": null,
-				"description": "Check if the page can be listable by the current user This permission depends on the `read` option until v6",
+				"description": "Check if the page can be listable by the current user This permission depends on the `read` option until v7",
 				"file": "src/Cms/Page.php"
 			},
 			{
@@ -2116,14 +2076,6 @@
 				"type": null,
 				"description": "Checks if the page has a sorting number",
 				"file": "src/Cms/Page.php"
-			},
-			{
-				"name": "isLocked",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the model is locked for the current user",
-				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
 				"name": "isMovableTo",
@@ -2403,14 +2355,6 @@
 				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
-				"name": "readContent",
-				"params": "string|null $languageCode = null",
-				"returns": "array",
-				"type": null,
-				"description": "Read the content from the content file",
-				"file": "src/Cms/ModelWithContent.php"
-			},
-			{
 				"name": "render",
 				"params": "array $data = [], $contentType = 'html', VersionId|string|null $versionId = null",
 				"returns": "string",
@@ -2655,14 +2599,6 @@
 				"type": "Files",
 				"description": "Filters the Files collection by type videos",
 				"file": "src/Cms/HasFiles.php"
-			},
-			{
-				"name": "writeContent",
-				"params": "array $data, string|null $languageCode = null",
-				"returns": "bool",
-				"type": null,
-				"description": "Low level data writer method to store the given data on disk or anywhere else",
-				"file": "src/Cms/ModelWithContent.php"
 			}
 		],
 		"Pages": [
@@ -2679,7 +2615,7 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Pages",
-				"description": "Appends an element to the data array ```php $collection->append($object); $collection->append('key', $object); ```",
+				"description": "Appends an element to the data array",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -2728,14 +2664,6 @@
 				"returns": "int",
 				"type": null,
 				"description": "Counts all elements",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
-				"name": "current",
-				"params": "",
-				"returns": "TValue",
-				"type": "Page",
-				"description": "Returns the current element",
 				"file": "src/Toolkit/Iterator.php"
 			},
 			{
@@ -2891,8 +2819,8 @@
 			{
 				"name": "group",
 				"params": "$field, bool $caseInsensitive = true",
-				"returns": "self",
-				"type": "Pages",
+				"returns": "Collection<static>",
+				"type": null,
 				"description": "Groups the items by a given field or callback. Returns a collection with an item for each group and a collection for each group.",
 				"file": "src/Cms/Collection.php"
 			},
@@ -2999,14 +2927,6 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "key",
-				"params": "",
-				"returns": "TKey|null",
-				"type": null,
-				"description": "Returns the current key",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "keyOf",
 				"params": "mixed $needle",
 				"returns": "int|string|false",
@@ -3063,19 +2983,11 @@
 				"file": "src/Cms/Pages.php"
 			},
 			{
-				"name": "next",
-				"params": "",
-				"returns": "TValue",
-				"type": "Page",
-				"description": "Moves the cursor to the next element and returns it",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "not",
 				"params": "string|array|object ...$keys",
 				"returns": "static",
 				"type": "Pages",
-				"description": "Returns a Collection without the given element(s) passed as individual arguments",
+				"description": "Returns a Collection without the given element(s) as individual arguments or in arrays",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -3097,7 +3009,7 @@
 			{
 				"name": "nums",
 				"params": "",
-				"returns": "array",
+				"returns": "list<int|null>",
 				"type": null,
 				"description": "Returns an array with all page numbers",
 				"file": "src/Cms/Pages.php"
@@ -3147,16 +3059,8 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Pages",
-				"description": "Prepends an element to the data array ```php $collection->prepend($object); $collection->prepend('key', $object); ```",
+				"description": "Prepends an element to the data array",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "prev",
-				"params": "",
-				"returns": "TValue",
-				"type": "Page",
-				"description": "Moves the cursor to the previous element and returns it",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "published",
@@ -3185,18 +3089,10 @@
 			{
 				"name": "remove",
 				"params": "string|object $key",
-				"returns": "static",
+				"returns": "$this",
 				"type": "Pages",
 				"description": "Removes an object",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "rewind",
-				"params": "",
-				"returns": "void",
-				"type": null,
-				"description": "Moves the cursor to the first element",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "search",
@@ -3235,7 +3131,7 @@
 				"params": "...$args",
 				"returns": "$this|static",
 				"type": "Pages",
-				"description": "Sorts the elements by any number of fields ```php $collection->sort('fieldName'); $collection->sort('fieldName', 'desc'); $collection->sort('fieldName', 'asc', SORT_REGULAR); $collection->sort(fn ($a) => ...); ```",
+				"description": "Sorts the elements by any number of fields",
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
@@ -3292,14 +3188,6 @@
 				"type": "Pages",
 				"description": "Updates an object in the collection",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "valid",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the current element is valid",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "values",
@@ -3368,7 +3256,7 @@
 			{
 				"name": "blueprints",
 				"params": "string|null $inField = null",
-				"returns": "array",
+				"returns": "list<array{name:",
 				"type": null,
 				"description": "Returns an array with all blueprints that are available for the file by comparing the file list fields of the parent model",
 				"file": "src/Cms/File.php"
@@ -3455,17 +3343,9 @@
 			{
 				"name": "createContent",
 				"params": "array $content = []",
-				"returns": "array",
+				"returns": "array<string,",
 				"type": null,
 				"description": "Creates the content for a new model by merging the given values with the defaults from the model's blueprint and converting all of them to their storable values",
-				"file": "src/Cms/ModelWithContent.php"
-			},
-			{
-				"name": "createDefaultContent",
-				"params": "",
-				"returns": "array",
-				"type": null,
-				"description": "Creates default content for the model, by using our Form class to generate the defaults, based on the model's blueprint setup.",
 				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
@@ -3521,6 +3401,7 @@
 				"params": "string|null $filename = null",
 				"returns": "string",
 				"type": null,
+				"description": "Automatically sends all needed headers for the file to be downloaded and echos the file's content",
 				"file": "src/Filesystem/File.php"
 			},
 			{
@@ -3712,7 +3593,7 @@
 				"params": "",
 				"returns": "bool",
 				"type": null,
-				"description": "Checks if the file is accessible to the current user This permission depends on the `read` option until v6",
+				"description": "Checks if the file is accessible to the current user This permission depends on the `read` option until v7",
 				"file": "src/Cms/File.php"
 			},
 			{
@@ -3752,16 +3633,8 @@
 				"params": "",
 				"returns": "bool",
 				"type": null,
-				"description": "Check if the file can be listable by the current user This permission depends on the `read` option until v6",
+				"description": "Check if the file can be listable by the current user This permission depends on the `read` option until v7",
 				"file": "src/Cms/File.php"
-			},
-			{
-				"name": "isLocked",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the model is locked for the current user",
-				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
 				"name": "isNth",
@@ -3918,7 +3791,7 @@
 			{
 				"name": "modified",
 				"params": "string|IntlDateFormatter|null $format = null, string|null $handler = null, string|null $languageCode = null",
-				"returns": "string|int|false",
+				"returns": "($format",
 				"type": null,
 				"description": "Get the file's last modification time.",
 				"file": "src/Cms/File.php"
@@ -4098,14 +3971,6 @@
 				"type": null,
 				"description": "Reads the file content and returns it.",
 				"file": "src/Filesystem/File.php"
-			},
-			{
-				"name": "readContent",
-				"params": "string|null $languageCode = null",
-				"returns": "array",
-				"type": null,
-				"description": "Read the content from the content file",
-				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
 				"name": "realpath",
@@ -4378,14 +4243,6 @@
 				"type": null,
 				"description": "Writes content to the file",
 				"file": "src/Filesystem/File.php"
-			},
-			{
-				"name": "writeContent",
-				"params": "array $data, string|null $languageCode = null",
-				"returns": "bool",
-				"type": null,
-				"description": "Low level data writer method to store the given data on disk or anywhere else",
-				"file": "src/Cms/ModelWithContent.php"
 			}
 		],
 		"Files": [
@@ -4402,7 +4259,7 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Files",
-				"description": "Appends an element to the data array ```php $collection->append($object); $collection->append('key', $object); ```",
+				"description": "Appends an element to the data array",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -4435,14 +4292,6 @@
 				"returns": "int",
 				"type": null,
 				"description": "Counts all elements",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
-				"name": "current",
-				"params": "",
-				"returns": "TValue",
-				"type": "File",
-				"description": "Returns the current element",
 				"file": "src/Toolkit/Iterator.php"
 			},
 			{
@@ -4566,8 +4415,8 @@
 			{
 				"name": "group",
 				"params": "$field, bool $caseInsensitive = true",
-				"returns": "self",
-				"type": "Files",
+				"returns": "Collection<static>",
+				"type": null,
 				"description": "Groups the items by a given field or callback. Returns a collection with an item for each group and a collection for each group.",
 				"file": "src/Cms/Collection.php"
 			},
@@ -4658,14 +4507,6 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "key",
-				"params": "",
-				"returns": "TKey|null",
-				"type": null,
-				"description": "Returns the current key",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "keyOf",
 				"params": "mixed $needle",
 				"returns": "int|string|false",
@@ -4706,14 +4547,6 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "next",
-				"params": "",
-				"returns": "TValue",
-				"type": "File",
-				"description": "Moves the cursor to the next element and returns it",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "niceSize",
 				"params": "string|false|null $locale = null",
 				"returns": "string",
@@ -4726,7 +4559,7 @@
 				"params": "string|array|object ...$keys",
 				"returns": "static",
 				"type": "Files",
-				"description": "Returns a Collection without the given element(s) passed as individual arguments",
+				"description": "Returns a Collection without the given element(s) as individual arguments or in arrays",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -4782,16 +4615,8 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Files",
-				"description": "Prepends an element to the data array ```php $collection->prepend($object); $collection->prepend('key', $object); ```",
+				"description": "Prepends an element to the data array",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "prev",
-				"params": "",
-				"returns": "TValue",
-				"type": "File",
-				"description": "Moves the cursor to the previous element and returns it",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "query",
@@ -4812,18 +4637,10 @@
 			{
 				"name": "remove",
 				"params": "string|object $key",
-				"returns": "static",
+				"returns": "$this",
 				"type": "Files",
 				"description": "Removes an object",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "rewind",
-				"params": "",
-				"returns": "void",
-				"type": null,
-				"description": "Moves the cursor to the first element",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "search",
@@ -4870,7 +4687,7 @@
 				"params": "...$args",
 				"returns": "$this|static",
 				"type": "Files",
-				"description": "Sorts the elements by any number of fields ```php $collection->sort('fieldName'); $collection->sort('fieldName', 'desc'); $collection->sort('fieldName', 'asc', SORT_REGULAR); $collection->sort(fn ($a) => ...); ```",
+				"description": "Sorts the elements by any number of fields",
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
@@ -4927,14 +4744,6 @@
 				"type": "Files",
 				"description": "Updates an object in the collection",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "valid",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the current element is valid",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "values",
@@ -4995,7 +4804,7 @@
 			{
 				"name": "blueprints",
 				"params": "string|null $inField = null",
-				"returns": "array",
+				"returns": "list<array<string,",
 				"type": null,
 				"description": "Returns an array with all blueprints that are available",
 				"file": "src/Cms/ModelWithContent.php"
@@ -5069,8 +4878,8 @@
 				"params": "array $props = []",
 				"returns": "static",
 				"type": "User",
-				"description": "Creates a new instance with the same initial properties",
-				"file": "src/Cms/ModelWithContent.php"
+				"description": "Creates a new instance with the same initial properties, but lets it read the credentials again from disk",
+				"file": "src/Cms/User.php"
 			},
 			{
 				"name": "code",
@@ -5107,17 +4916,9 @@
 			{
 				"name": "createContent",
 				"params": "array $content = []",
-				"returns": "array",
+				"returns": "array<string,",
 				"type": null,
 				"description": "Creates the content for a new model by merging the given values with the defaults from the model's blueprint and converting all of them to their storable values",
-				"file": "src/Cms/ModelWithContent.php"
-			},
-			{
-				"name": "createDefaultContent",
-				"params": "",
-				"returns": "array",
-				"type": null,
-				"description": "Creates default content for the model, by using our Form class to generate the defaults, based on the model's blueprint setup.",
 				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
@@ -5363,7 +5164,7 @@
 			{
 				"name": "inventory",
 				"params": "",
-				"returns": "array",
+				"returns": "Inventory",
 				"type": null,
 				"description": "Returns the inventory of files children and content files",
 				"file": "src/Cms/User.php"
@@ -5439,14 +5240,6 @@
 				"type": null,
 				"description": "Checks if the user is listable by the current user",
 				"file": "src/Cms/User.php"
-			},
-			{
-				"name": "isLocked",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the model is locked for the current user",
-				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
 				"name": "isLoggedIn",
@@ -5655,14 +5448,6 @@
 				"file": "src/Cms/ModelWithContent.php"
 			},
 			{
-				"name": "readContent",
-				"params": "string|null $languageCode = null",
-				"returns": "array",
-				"type": null,
-				"description": "Read the content from the content file",
-				"file": "src/Cms/ModelWithContent.php"
-			},
-			{
 				"name": "replaceAvatar",
 				"params": "string $source, string $extension, bool $move = false",
 				"returns": "static",
@@ -5791,6 +5576,14 @@
 				"file": "src/Cms/UserActions.php"
 			},
 			{
+				"name": "updateSecret",
+				"params": "string $key, #[SensitiveParameter]\n\t\tmixed $secret",
+				"returns": "bool",
+				"type": null,
+				"description": "Writes a secret without guards and hooks and keeps the password timestamp, for state that must not end the user's sessions (e.g. the signature counter of a passkey after a login)",
+				"file": "src/Cms/UserActions.php"
+			},
+			{
 				"name": "username",
 				"params": "",
 				"returns": "string|null",
@@ -5837,14 +5630,6 @@
 				"type": "Files",
 				"description": "Filters the Files collection by type videos",
 				"file": "src/Cms/HasFiles.php"
-			},
-			{
-				"name": "writeContent",
-				"params": "array $data, string|null $languageCode = null",
-				"returns": "bool",
-				"type": null,
-				"description": "Low level data writer method to store the given data on disk or anywhere else",
-				"file": "src/Cms/ModelWithContent.php"
 			}
 		],
 		"Users": [
@@ -5861,7 +5646,7 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Users",
-				"description": "Appends an element to the data array ```php $collection->append($object); $collection->append('key', $object); ```",
+				"description": "Appends an element to the data array",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -5893,15 +5678,8 @@
 				"params": "array $data",
 				"returns": "User",
 				"type": "User",
+				"description": "Creates a new user from the given props",
 				"file": "src/Cms/Users.php"
-			},
-			{
-				"name": "current",
-				"params": "",
-				"returns": "TValue",
-				"type": "User",
-				"description": "Returns the current element",
-				"file": "src/Cms/LazyCollection.php"
 			},
 			{
 				"name": "data",
@@ -5909,7 +5687,7 @@
 				"returns": "array|$this",
 				"type": null,
 				"description": "Getter and setter for the data",
-				"file": "src/Toolkit/Collection.php"
+				"file": "src/Cms/LazyCollection.php"
 			},
 			{
 				"name": "empty",
@@ -5965,6 +5743,14 @@
 				"type": "User",
 				"description": "Find a single element by an attribute and its value",
 				"file": "src/Cms/Collection.php"
+			},
+			{
+				"name": "findByEmail",
+				"params": "string $email",
+				"returns": "TValue|null",
+				"type": "User",
+				"description": "Finds a user in the collection by email address only",
+				"file": "src/Cms/Users.php"
 			},
 			{
 				"name": "findByKey",
@@ -6024,8 +5810,8 @@
 			{
 				"name": "group",
 				"params": "$field, bool $caseInsensitive = true",
-				"returns": "self",
-				"type": "Users",
+				"returns": "Collection<static>",
+				"type": null,
 				"description": "Groups the items by a given field or callback. Returns a collection with an item for each group and a collection for each group.",
 				"file": "src/Cms/Collection.php"
 			},
@@ -6132,14 +5918,6 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "key",
-				"params": "",
-				"returns": "TKey|null",
-				"type": null,
-				"description": "Returns the current key",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "keyOf",
 				"params": "mixed $needle",
 				"returns": "int|string|false",
@@ -6180,19 +5958,11 @@
 				"file": "src/Cms/LazyCollection.php"
 			},
 			{
-				"name": "next",
-				"params": "",
-				"returns": "TValue",
-				"type": "User",
-				"description": "Moves the cursor to the next element and returns it",
-				"file": "src/Cms/LazyCollection.php"
-			},
-			{
 				"name": "not",
 				"params": "string|array|object ...$keys",
 				"returns": "static",
 				"type": "Users",
-				"description": "Returns a Collection without the given element(s) passed as individual arguments",
+				"description": "Returns a Collection without the given element(s) as individual arguments or in arrays",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -6248,15 +6018,7 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Users",
-				"description": "Prepends an element to the data array ```php $collection->prepend('key', $value); $collection->prepend($value); ```",
-				"file": "src/Cms/LazyCollection.php"
-			},
-			{
-				"name": "prev",
-				"params": "",
-				"returns": "TValue",
-				"type": "User",
-				"description": "Moves the cursor to the previous element and returns it",
+				"description": "Prepends an element to the data array",
 				"file": "src/Cms/LazyCollection.php"
 			},
 			{
@@ -6278,18 +6040,10 @@
 			{
 				"name": "remove",
 				"params": "string|object $key",
-				"returns": "static",
+				"returns": "$this",
 				"type": "Users",
 				"description": "Removes an object",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "rewind",
-				"params": "",
-				"returns": "void",
-				"type": null,
-				"description": "Moves the cursor to the first element",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "role",
@@ -6336,7 +6090,7 @@
 				"params": "...$args",
 				"returns": "$this|static",
 				"type": "Users",
-				"description": "Sorts the elements by any number of fields ```php $collection->sort('fieldName'); $collection->sort('fieldName', 'desc'); $collection->sort('fieldName', 'asc', SORT_REGULAR); $collection->sort(fn ($a) => ...); ```",
+				"description": "Sorts the elements by any number of fields",
 				"file": "src/Cms/LazyCollection.php"
 			},
 			{
@@ -6377,14 +6131,6 @@
 				"type": "Users",
 				"description": "Updates an object in the collection",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "valid",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the current element is valid",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "values",
@@ -6788,7 +6534,7 @@
 				"params": "string $enum",
 				"returns": "T|null",
 				"type": null,
-				"description": "Converts the value to a case of the given enum $field->toEnum(MyEnum::class)",
+				"description": "Converts the value to a case of the given enum",
 				"file": "src/Content/FieldMethods.php"
 			},
 			{
@@ -6996,7 +6742,7 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Structure",
-				"description": "Appends an element to the data array ```php $collection->append($object); $collection->append('key', $object); ```",
+				"description": "Appends an element to the data array",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -7021,14 +6767,6 @@
 				"returns": "int",
 				"type": null,
 				"description": "Counts all elements",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
-				"name": "current",
-				"params": "",
-				"returns": "TValue",
-				"type": "StructureObject",
-				"description": "Returns the current element",
 				"file": "src/Toolkit/Iterator.php"
 			},
 			{
@@ -7152,8 +6890,8 @@
 			{
 				"name": "group",
 				"params": "$field, bool $caseInsensitive = true",
-				"returns": "self",
-				"type": "Structure",
+				"returns": "Collection<static>",
+				"type": null,
 				"description": "Groups the items by a given field or callback. Returns a collection with an item for each group and a collection for each group.",
 				"file": "src/Cms/Collection.php"
 			},
@@ -7244,14 +6982,6 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "key",
-				"params": "",
-				"returns": "TKey|null",
-				"type": null,
-				"description": "Returns the current key",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "keyOf",
 				"params": "mixed $needle",
 				"returns": "int|string|false",
@@ -7292,19 +7022,11 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "next",
-				"params": "",
-				"returns": "TValue",
-				"type": "StructureObject",
-				"description": "Moves the cursor to the next element and returns it",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "not",
 				"params": "string|array|object ...$keys",
 				"returns": "static",
 				"type": "Structure",
-				"description": "Returns a Collection without the given element(s) passed as individual arguments",
+				"description": "Returns a Collection without the given element(s) as individual arguments or in arrays",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -7360,16 +7082,8 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Structure",
-				"description": "Prepends an element to the data array ```php $collection->prepend($object); $collection->prepend('key', $object); ```",
+				"description": "Prepends an element to the data array",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "prev",
-				"params": "",
-				"returns": "TValue",
-				"type": "StructureObject",
-				"description": "Moves the cursor to the previous element and returns it",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "query",
@@ -7390,18 +7104,10 @@
 			{
 				"name": "remove",
 				"params": "string|object $key",
-				"returns": "static",
+				"returns": "$this",
 				"type": "Structure",
 				"description": "Removes an object",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "rewind",
-				"params": "",
-				"returns": "void",
-				"type": null,
-				"description": "Moves the cursor to the first element",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "search",
@@ -7440,7 +7146,7 @@
 				"params": "...$args",
 				"returns": "$this|static",
 				"type": "Structure",
-				"description": "Sorts the elements by any number of fields ```php $collection->sort('fieldName'); $collection->sort('fieldName', 'desc'); $collection->sort('fieldName', 'asc', SORT_REGULAR); $collection->sort(fn ($a) => ...); ```",
+				"description": "Sorts the elements by any number of fields",
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
@@ -7481,14 +7187,6 @@
 				"type": "Structure",
 				"description": "Updates an object in the collection",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "valid",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the current element is valid",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "values",
@@ -7689,7 +7387,7 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Blocks",
-				"description": "Appends an element to the data array ```php $collection->append($object); $collection->append('key', $object); ```",
+				"description": "Appends an element to the data array",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -7714,14 +7412,6 @@
 				"returns": "int",
 				"type": null,
 				"description": "Counts all elements",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
-				"name": "current",
-				"params": "",
-				"returns": "TValue",
-				"type": "Block",
-				"description": "Returns the current element",
 				"file": "src/Toolkit/Iterator.php"
 			},
 			{
@@ -7853,8 +7543,8 @@
 			{
 				"name": "group",
 				"params": "$field, bool $caseInsensitive = true",
-				"returns": "self",
-				"type": "Blocks",
+				"returns": "Collection<static>",
+				"type": null,
 				"description": "Groups the items by a given field or callback. Returns a collection with an item for each group and a collection for each group.",
 				"file": "src/Cms/Collection.php"
 			},
@@ -7953,14 +7643,6 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "key",
-				"params": "",
-				"returns": "TKey|null",
-				"type": null,
-				"description": "Returns the current key",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "keyOf",
 				"params": "mixed $needle",
 				"returns": "int|string|false",
@@ -8001,19 +7683,11 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "next",
-				"params": "",
-				"returns": "TValue",
-				"type": "Block",
-				"description": "Moves the cursor to the next element and returns it",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "not",
 				"params": "string|array|object ...$keys",
 				"returns": "static",
 				"type": "Blocks",
-				"description": "Returns a Collection without the given element(s) passed as individual arguments",
+				"description": "Returns a Collection without the given element(s) as individual arguments or in arrays",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -8069,16 +7743,8 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Blocks",
-				"description": "Prepends an element to the data array ```php $collection->prepend($object); $collection->prepend('key', $object); ```",
+				"description": "Prepends an element to the data array",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "prev",
-				"params": "",
-				"returns": "TValue",
-				"type": "Block",
-				"description": "Moves the cursor to the previous element and returns it",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "query",
@@ -8099,18 +7765,10 @@
 			{
 				"name": "remove",
 				"params": "string|object $key",
-				"returns": "static",
+				"returns": "$this",
 				"type": "Blocks",
 				"description": "Removes an object",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "rewind",
-				"params": "",
-				"returns": "void",
-				"type": null,
-				"description": "Moves the cursor to the first element",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "search",
@@ -8149,7 +7807,7 @@
 				"params": "...$args",
 				"returns": "$this|static",
 				"type": "Blocks",
-				"description": "Sorts the elements by any number of fields ```php $collection->sort('fieldName'); $collection->sort('fieldName', 'desc'); $collection->sort('fieldName', 'asc', SORT_REGULAR); $collection->sort(fn ($a) => ...); ```",
+				"description": "Sorts the elements by any number of fields",
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
@@ -8200,14 +7858,6 @@
 				"file": "src/Cms/Collection.php"
 			},
 			{
-				"name": "valid",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the current element is valid",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "values",
 				"params": "Closure|null $map = null",
 				"returns": "array",
@@ -8242,7 +7892,7 @@
 			{
 				"name": "controller",
 				"params": "",
-				"returns": "array",
+				"returns": "array{block:",
 				"type": null,
 				"description": "Controller for the block snippet",
 				"file": "src/Cms/Block.php"
@@ -8426,7 +8076,7 @@
 			{
 				"name": "toArray",
 				"params": "",
-				"returns": "array",
+				"returns": "array{content:",
 				"type": null,
 				"description": "The result is being sent to the editor via the API in the panel",
 				"file": "src/Cms/Block.php"
@@ -8470,7 +8120,7 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Layouts",
-				"description": "Appends an element to the data array ```php $collection->append($object); $collection->append('key', $object); ```",
+				"description": "Appends an element to the data array",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -8495,14 +8145,6 @@
 				"returns": "int",
 				"type": null,
 				"description": "Counts all elements",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
-				"name": "current",
-				"params": "",
-				"returns": "TValue",
-				"type": "Layout",
-				"description": "Returns the current element",
 				"file": "src/Toolkit/Iterator.php"
 			},
 			{
@@ -8626,8 +8268,8 @@
 			{
 				"name": "group",
 				"params": "$field, bool $caseInsensitive = true",
-				"returns": "self",
-				"type": "Layouts",
+				"returns": "Collection<static>",
+				"type": null,
 				"description": "Groups the items by a given field or callback. Returns a collection with an item for each group and a collection for each group.",
 				"file": "src/Cms/Collection.php"
 			},
@@ -8726,14 +8368,6 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "key",
-				"params": "",
-				"returns": "TKey|null",
-				"type": null,
-				"description": "Returns the current key",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "keyOf",
 				"params": "mixed $needle",
 				"returns": "int|string|false",
@@ -8774,19 +8408,11 @@
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
-				"name": "next",
-				"params": "",
-				"returns": "TValue",
-				"type": "Layout",
-				"description": "Moves the cursor to the next element and returns it",
-				"file": "src/Toolkit/Iterator.php"
-			},
-			{
 				"name": "not",
 				"params": "string|array|object ...$keys",
 				"returns": "static",
 				"type": "Layouts",
-				"description": "Returns a Collection without the given element(s) passed as individual arguments",
+				"description": "Returns a Collection without the given element(s) as individual arguments or in arrays",
 				"file": "src/Cms/Collection.php"
 			},
 			{
@@ -8842,16 +8468,8 @@
 				"params": "...$args",
 				"returns": "$this",
 				"type": "Layouts",
-				"description": "Prepends an element to the data array ```php $collection->prepend($object); $collection->prepend('key', $object); ```",
+				"description": "Prepends an element to the data array",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "prev",
-				"params": "",
-				"returns": "TValue",
-				"type": "Layout",
-				"description": "Moves the cursor to the previous element and returns it",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "query",
@@ -8872,18 +8490,10 @@
 			{
 				"name": "remove",
 				"params": "string|object $key",
-				"returns": "static",
+				"returns": "$this",
 				"type": "Layouts",
 				"description": "Removes an object",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "rewind",
-				"params": "",
-				"returns": "void",
-				"type": null,
-				"description": "Moves the cursor to the first element",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "search",
@@ -8922,7 +8532,7 @@
 				"params": "...$args",
 				"returns": "$this|static",
 				"type": "Layouts",
-				"description": "Sorts the elements by any number of fields ```php $collection->sort('fieldName'); $collection->sort('fieldName', 'desc'); $collection->sort('fieldName', 'asc', SORT_REGULAR); $collection->sort(fn ($a) => ...); ```",
+				"description": "Sorts the elements by any number of fields",
 				"file": "src/Toolkit/Collection.php"
 			},
 			{
@@ -8971,14 +8581,6 @@
 				"type": "Layouts",
 				"description": "Updates an object in the collection",
 				"file": "src/Cms/Collection.php"
-			},
-			{
-				"name": "valid",
-				"params": "",
-				"returns": "bool",
-				"type": null,
-				"description": "Checks if the current element is valid",
-				"file": "src/Toolkit/Iterator.php"
 			},
 			{
 				"name": "values",

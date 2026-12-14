@@ -165,6 +165,25 @@ test('finds where a blueprint names templates', () => {
 		'    template: nope',
 	].join('\n')), [['a', 'pages'], ['b', 'pages'], ['project', 'pages'], ['note', 'pages'], ['error', 'pages'], ['image', 'files'], ['cover', 'files'], ['inline', 'files']]);
 
+	// Kirby 6.0.1's names: blueprints (with except), blueprint, uploads: { blueprint }
+	assert.deepEqual(slots([
+		'fields:',
+		'  list:',
+		'    type: pagelist',
+		'    blueprints: [project, note]',
+		'  others:',
+		'    type: pagelist',
+		'    blueprints:',
+		'      except: [error]',
+		'  images:',
+		'    type: filelist',
+		'    blueprint: image',
+		'  text:',
+		'    type: textarea',
+		'    uploads:',
+		'      blueprint: inline',
+	].join('\n')), [['project', 'pages'], ['note', 'pages'], ['error', 'pages'], ['image', 'files'], ['inline', 'files']]);
+
 	// A file blueprint changes to other file templates
 	assert.deepEqual(templateSlots('options:\n  changeTemplate:\n    - download', find, 'files').map(({ folder }) => folder), ['files']);
 
@@ -181,7 +200,7 @@ test('knows the options of Kirby 6 field types', () => {
 
 	assert.ok(pagelist.some(({ name }) => name === 'templatesIgnore'));
 	assert.equal(pagelist.some(({ name }) => name === 'headline' || name === 'name'), false);
-	assert.deepEqual(fieldProperties('text').find(({ name }) => name === 'counter'), { name: 'counter', type: 'bool|null', default: 'true', description: 'Shows or hides the character counter in the top right corner' });
+	assert.deepEqual(fieldProperties('text').find(({ name }) => name === 'counter'), { name: 'counter', type: 'bool', default: 'true', description: 'Shows or hides the character counter in the top right corner' });
 	assert.equal(fieldProperties('pages'), fieldProperties('pagepicker'));
 	assert.equal(fieldProperties('unknown'), null);
 

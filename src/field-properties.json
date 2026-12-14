@@ -1,17 +1,7 @@
 {
-	"kirby": "6.0.0-beta.1",
+	"kirby": "6.0.1",
 	"fields": {
 		"blocks": [
-			{
-				"name": "default",
-				"type": "array|null",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
-			},
-			{
-				"name": "empty",
-				"type": "array|string|null",
-				"description": "Sets the text for the empty state box"
-			},
 			{
 				"name": "fieldsets",
 				"type": "array|null",
@@ -19,9 +9,14 @@
 			},
 			{
 				"name": "group",
-				"type": "string|null",
+				"type": "string",
 				"default": "blocks",
 				"description": "Group name to identify all block fields that can share blocks via drag & drop"
+			},
+			{
+				"name": "empty",
+				"type": "array|string|null",
+				"description": "Sets the text for the empty state box"
 			},
 			{
 				"name": "max",
@@ -35,21 +30,21 @@
 			},
 			{
 				"name": "pretty",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "Saves pretty printed JSON in text files"
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -63,13 +58,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -80,7 +85,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -88,7 +93,7 @@
 		"buttons": [
 			{
 				"name": "buttons",
-				"type": "array|string|null",
+				"type": "array|string",
 				"default": "[]",
 				"description": "Array or query string for buttons"
 			},
@@ -103,13 +108,24 @@
 				"description": "The field label can be set as string or associative array with translations"
 			},
 			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
+			{
 				"name": "when",
 				"type": "array|null",
 				"description": "Conditions when the field will be shown"
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -117,13 +133,13 @@
 		"checkboxes": [
 			{
 				"name": "batch",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "Show/hide the batch select interface"
 			},
 			{
 				"name": "columns",
-				"type": "int|null",
+				"type": "int",
 				"default": "1",
 				"description": "Arranges the inputs in the given number of columns"
 			},
@@ -144,20 +160,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -171,13 +182,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -188,7 +209,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -196,26 +217,26 @@
 		"color": [
 			{
 				"name": "alpha",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "Whether to allow alpha transparency in the color"
 			},
 			{
 				"name": "format",
-				"type": "string|null",
+				"type": "string",
 				"default": "hex",
 				"description": "The CSS format (hex, rgb, hsl) to display and store the value"
+			},
+			{
+				"name": "mode",
+				"type": "string",
+				"default": "picker",
+				"description": "Change mode to disable the color picker (`input`) or to only show the `options` as toggles"
 			},
 			{
 				"name": "icon",
 				"type": "string|null",
 				"description": "Optional icon that will be shown at the end of the field"
-			},
-			{
-				"name": "mode",
-				"type": "string|null",
-				"default": "picker",
-				"description": "Change mode to disable the color picker (`input`) or to only show the `options` as toggles"
 			},
 			{
 				"name": "placeholder",
@@ -229,20 +250,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -256,13 +272,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -273,7 +299,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -281,19 +307,13 @@
 		"date": [
 			{
 				"name": "calendar",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Activate/deactivate the dropdown calendar"
 			},
 			{
-				"name": "time",
-				"type": "bool|array|null",
-				"default": "false",
-				"description": "Pass `true` or an array of time field options to show the time selector."
-			},
-			{
 				"name": "display",
-				"type": "string|null",
+				"type": "array|string|null",
 				"default": "YYYY-MM-DD",
 				"description": "Custom format (dayjs tokens: `DD`, `MM`, `YYYY`) that is used to display the field in the Panel"
 			},
@@ -320,26 +340,37 @@
 			},
 			{
 				"name": "step",
-				"type": "array|int|string|null",
+				"type": "array",
 				"default": "['size' => 1, 'unit' => 'day']",
 				"description": "Round to the nearest: sub-options for `unit` (day) and `size` (1)"
 			},
 			{
-				"name": "autofocus",
-				"type": "bool|null",
+				"name": "time",
+				"type": "bool|array",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
+				"description": "Pass `true` or an array of time field options to show the time selector."
 			},
 			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"name": "after",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown after the input"
+			},
+			{
+				"name": "before",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown before the input"
+			},
+			{
+				"name": "autofocus",
+				"type": "bool",
+				"default": "false",
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -353,13 +384,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -370,22 +411,39 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"email": [
 			{
-				"name": "after",
-				"type": "array|string|null",
-				"description": "Optional text that will be shown after the input"
-			},
-			{
 				"name": "autocomplete",
 				"type": "string|null",
 				"default": "email",
 				"description": "Sets the HTML5 autocomplete mode for the input"
+			},
+			{
+				"name": "counter",
+				"type": "bool",
+				"default": "false",
+				"description": "Shows or hides the character counter in the top right corner"
+			},
+			{
+				"name": "icon",
+				"type": "string|null",
+				"default": "email",
+				"description": "Optional icon that will be shown at the end of the field"
+			},
+			{
+				"name": "placeholder",
+				"type": "array|string|null",
+				"description": "Optional placeholder value that will be shown when the field is empty"
+			},
+			{
+				"name": "after",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown after the input"
 			},
 			{
 				"name": "before",
@@ -395,30 +453,24 @@
 			{
 				"name": "converter",
 				"type": "string|null",
-				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `lower`, `upper`, `ucfirst`, `slug`"
-			},
-			{
-				"name": "counter",
-				"type": "bool|null",
-				"default": "false",
-				"description": "Shows or hides the character counter in the top right corner"
+				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `label`, `lower`, `slug`, `ucfirst`, `upper`"
 			},
 			{
 				"name": "font",
-				"type": "string|null",
+				"type": "string",
 				"default": "sans-serif",
 				"description": "Sets the font family (sans or monospace)"
-			},
-			{
-				"name": "icon",
-				"type": "string|null",
-				"default": "email",
-				"description": "Optional icon that will be shown at the end of the field"
 			},
 			{
 				"name": "pattern",
 				"type": "string|null",
 				"description": "A regular expression, which will be used to validate the input"
+			},
+			{
+				"name": "preselect",
+				"type": "bool",
+				"default": "false",
+				"description": "Focuses the input and selects its value when the form loads"
 			},
 			{
 				"name": "maxlength",
@@ -431,31 +483,21 @@
 				"description": "Minimum number of required characters"
 			},
 			{
-				"name": "placeholder",
-				"type": "array|string|null",
-				"description": "Optional placeholder value that will be shown when the field is empty"
-			},
-			{
 				"name": "spellcheck",
 				"type": "bool|null",
 				"description": "If `false`, spellcheck will be switched off"
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -469,13 +511,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -486,22 +538,22 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"entries": [
 			{
+				"name": "field",
+				"type": "array|string",
+				"default": "['type' => 'text']",
+				"description": "Field options for the field to be used and repeated. Supported field types are `color`, `date`, `email`, `number`, `select`, `slug`, `tel`, `text`, `time`, `url`."
+			},
+			{
 				"name": "empty",
 				"type": "array|string|null",
 				"description": "Sets the text for the empty state box"
-			},
-			{
-				"name": "field",
-				"type": "array|string|null",
-				"default": "['type' => 'text']",
-				"description": "Field options for the field to be used and repeated. Supported field types are `color`, `date`, `email`, `number`, `select`, `slug`, `tel`, `text`, `time`, `url`."
 			},
 			{
 				"name": "max",
@@ -515,26 +567,21 @@
 			},
 			{
 				"name": "sortable",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "If `true`, entries are sortable via drag & drop"
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -548,13 +595,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -565,48 +622,48 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"filelist": [
 			{
-				"name": "create",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Option to switch off the upload button"
+				"name": "blueprint",
+				"type": "string|null",
+				"description": "Filters the files by blueprint and sets the blueprint for all uploads"
 			},
 			{
 				"name": "template",
 				"type": "string|null",
-				"description": "Filters the files by template and sets the template for all uploads"
+				"description": "Alias of `blueprint`: Filters the files by blueprint and sets the blueprint for all uploads"
 			},
 			{
-				"name": "batch",
-				"type": "bool|null",
-				"default": "false",
-				"description": "Show/hide the batch select interface"
+				"name": "create",
+				"type": "bool",
+				"default": "true",
+				"description": "Option to switch off the upload button"
+			},
+			{
+				"name": "text",
+				"type": "array|string|null",
+				"default": "{{ file.filename }}",
+				"description": "Setup for the main text of each entry"
 			},
 			{
 				"name": "columns",
 				"type": "array|null",
-				"description": "Columns config for `layout: table`"
-			},
-			{
-				"name": "empty",
-				"type": "array|string|null",
-				"description": "Sets the text for the empty state box"
+				"description": "Columns config for `layout: table`. `false` hides a column, a string sets its label."
 			},
 			{
 				"name": "flip",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the order of the entries is reversed"
 			},
 			{
 				"name": "image",
-				"type": "array|string|false|null",
+				"type": "array|string|false",
 				"default": "[]",
 				"description": "Image options for each entry, a query string for the preview image or `false` to disable previews"
 			},
@@ -616,21 +673,10 @@
 				"description": "Info text shown next to or below the main text of each entry"
 			},
 			{
-				"name": "layout",
-				"type": "string|null",
-				"default": "list",
-				"description": "Switch the layout of the items. Available layouts: `list`, `cardlets`, `cards` and `table`"
-			},
-			{
 				"name": "limit",
-				"type": "int|null",
+				"type": "int",
 				"default": "20",
-				"description": "The number of entries that will be displayed on a single page. Afterwards pagination kicks in."
-			},
-			{
-				"name": "max",
-				"type": "int|null",
-				"description": "Sets the maximum number of allowed items in the field"
+				"description": "The number of entries that will be displayed at once. Afterwards pagination kicks in."
 			},
 			{
 				"name": "min",
@@ -654,19 +700,13 @@
 			},
 			{
 				"name": "search",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "Enables/disables the search"
 			},
 			{
-				"name": "size",
-				"type": "string|null",
-				"default": "auto",
-				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
-			},
-			{
 				"name": "sortable",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "If `true`, entries are sortable via drag & drop"
 			},
@@ -676,10 +716,32 @@
 				"description": "Sorts the entries by the given field and order (i.e. `title desc`) Drag & drop is disabled in this case"
 			},
 			{
-				"name": "text",
+				"name": "batch",
+				"type": "bool",
+				"default": "false",
+				"description": "Show/hide the batch select interface"
+			},
+			{
+				"name": "empty",
 				"type": "array|string|null",
-				"default": "{{ file.filename }}",
-				"description": "Setup for the main text of each entry"
+				"description": "Sets the text for the empty state box"
+			},
+			{
+				"name": "layout",
+				"type": "string",
+				"default": "list",
+				"description": "Switch the layout of the items. Available layouts: `list`, `cardlets`, `cards` and `table`"
+			},
+			{
+				"name": "size",
+				"type": "string",
+				"default": "auto",
+				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
+			},
+			{
+				"name": "max",
+				"type": "int|null",
+				"description": "Sets the maximum number of allowed items in the field"
 			},
 			{
 				"name": "help",
@@ -692,13 +754,24 @@
 				"description": "The field label can be set as string or associative array with translations"
 			},
 			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
+			{
 				"name": "when",
 				"type": "array|null",
 				"description": "Conditions when the field will be shown"
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -706,12 +779,13 @@
 		"filepicker": [
 			{
 				"name": "parent",
-				"type": "string|null"
+				"type": "string|null",
+				"description": "Query for the model whose files can be picked. By default, the files of the field's own model are used."
 			},
 			{
 				"name": "uploads",
 				"type": "mixed",
-				"description": "Sets the upload options for linked files"
+				"description": "Sets the upload options for linked files: a blueprint name or `blueprint` and `parent` (`template` is an alias for `blueprint`)"
 			},
 			{
 				"name": "empty",
@@ -720,8 +794,8 @@
 			},
 			{
 				"name": "image",
-				"type": "array|null",
-				"description": "Image settings for each item"
+				"type": "array|string|false|null",
+				"description": "Image settings for each item, a query string for the preview image or `false` to disable previews"
 			},
 			{
 				"name": "info",
@@ -729,16 +803,56 @@
 				"description": "Info text for each item"
 			},
 			{
-				"name": "layout",
+				"name": "link",
+				"type": "bool",
+				"default": "true",
+				"description": "Whether each item should be clickable"
+			},
+			{
+				"name": "multiple",
+				"type": "bool",
+				"default": "true",
+				"description": "If `false`, only a single one can be selected"
+			},
+			{
+				"name": "picker",
+				"type": "array",
+				"default": "[]",
+				"description": "Additional picker dialog props { image, layout, size }"
+			},
+			{
+				"name": "query",
 				"type": "string|null",
+				"description": "Query for the items to be included in the picker"
+			},
+			{
+				"name": "search",
+				"type": "bool",
+				"default": "true",
+				"description": "Enable/disable the search field in the picker"
+			},
+			{
+				"name": "store",
+				"type": "string",
+				"default": "uuid",
+				"description": "Whether to store `uuid` or `id` in the content file of the model"
+			},
+			{
+				"name": "text",
+				"type": "string|null",
+				"description": "Main text for each item"
+			},
+			{
+				"name": "layout",
+				"type": "string",
 				"default": "list",
 				"description": "Switch the layout of the items. Available layouts: `list`, `cardlets`, `cards` and `table`"
 			},
 			{
-				"name": "link",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Whether each item should be clickable"
+				"name": "size",
+				"type": "string",
+				"default": "auto",
+				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
 			},
 			{
 				"name": "max",
@@ -751,61 +865,16 @@
 				"description": "Sets the minimum number of required items in the field"
 			},
 			{
-				"name": "multiple",
-				"type": "bool|null",
-				"default": "true",
-				"description": "If `false`, only a single one can be selected"
-			},
-			{
-				"name": "picker",
-				"type": "array|null",
-				"default": "[]",
-				"description": "Additional picker dialog props { image, layout, size }"
-			},
-			{
-				"name": "query",
-				"type": "string|null",
-				"description": "Query for the items to be included in the picker"
-			},
-			{
-				"name": "search",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Enable/disable the search field in the picker"
-			},
-			{
-				"name": "size",
-				"type": "string|null",
-				"default": "auto",
-				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
-			},
-			{
-				"name": "store",
-				"type": "string|null",
-				"default": "uuid",
-				"description": "Whether to store `uuid` or `id` in the content file of the model"
-			},
-			{
-				"name": "text",
-				"type": "string|null",
-				"description": "Main text for each item"
-			},
-			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -819,13 +888,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -836,12 +915,23 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"gap": [
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
 			{
 				"name": "when",
 				"type": "array|null",
@@ -849,7 +939,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -866,13 +956,24 @@
 				"description": "The field label can be set as string or associative array with translations"
 			},
 			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
+			{
 				"name": "when",
 				"type": "array|null",
 				"description": "Conditions when the field will be shown"
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -885,7 +986,7 @@
 			},
 			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -896,7 +997,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -928,13 +1029,24 @@
 				"description": "The field label can be set as string or associative array with translations"
 			},
 			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
+			{
 				"name": "when",
 				"type": "array|null",
 				"description": "Conditions when the field will be shown"
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -944,7 +1056,7 @@
 				"name": "layouts",
 				"type": "array|null",
 				"default": "['1/1']",
-				"description": "Define available layouts. Each layout is list of column widths. (e.g. 1/2, 1/2 or 1/4, 3/4)"
+				"description": "Define available layouts. Each layout is a list of column widths. (e.g. 1/2, 1/2 or 1/4, 3/4)"
 			},
 			{
 				"name": "selector",
@@ -957,25 +1069,20 @@
 				"description": "Define tabs and fields for the layout settings. Layout settings are defined globally. Each layout will then get a \"Settings\" button in its dropdown and open a settings drawer with the configured fields."
 			},
 			{
-				"name": "default",
-				"type": "array|null",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
-			},
-			{
-				"name": "empty",
-				"type": "array|string|null",
-				"description": "Sets the text for the empty state box"
-			},
-			{
 				"name": "fieldsets",
 				"type": "array|null",
 				"description": "Defines the allowed block types in the blocks field. See below."
 			},
 			{
 				"name": "group",
-				"type": "string|null",
+				"type": "string",
 				"default": "blocks",
 				"description": "Group name to identify all block fields that can share blocks via drag & drop"
+			},
+			{
+				"name": "empty",
+				"type": "array|string|null",
+				"description": "Sets the text for the empty state box"
 			},
 			{
 				"name": "max",
@@ -989,21 +1096,21 @@
 			},
 			{
 				"name": "pretty",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "Saves pretty printed JSON in text files"
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -1017,53 +1124,14 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
-				"name": "translate",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Should the field be translatable?"
-			},
-			{
-				"name": "when",
-				"type": "array|null",
-				"description": "Conditions when the field will be shown"
-			},
-			{
-				"name": "width",
-				"type": "string|null",
-				"default": "1/1",
-				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
-			}
-		],
-		"line": [
-			{
-				"name": "when",
-				"type": "array|null",
-				"description": "Conditions when the field will be shown"
-			},
-			{
-				"name": "width",
-				"type": "string|null",
-				"default": "1/1",
-				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
-			}
-		],
-		"link": [
-			{
-				"name": "options",
+				"name": "validate",
 				"type": "array|string|null",
-				"default": "['url', 'page', 'file', 'email', 'tel', 'anchor']",
-				"description": "Link types that can be selected. Available types: `anchor`, `custom`, `email`, `file`, `page`, `tel`, `url`"
-			},
-			{
-				"name": "autofocus",
-				"type": "bool|null",
-				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
 			},
 			{
 				"name": "default",
@@ -1071,10 +1139,65 @@
 				"description": "Default value for the field, which will be used when a page/file/user is created"
 			},
 			{
-				"name": "disabled",
-				"type": "bool|null",
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
+			{
+				"name": "when",
+				"type": "array|null",
+				"description": "Conditions when the field will be shown"
+			},
+			{
+				"name": "width",
+				"type": "string",
+				"default": "1/1",
+				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
+			}
+		],
+		"line": [
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
+			{
+				"name": "when",
+				"type": "array|null",
+				"description": "Conditions when the field will be shown"
+			},
+			{
+				"name": "width",
+				"type": "string",
+				"default": "1/1",
+				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
+			}
+		],
+		"link": [
+			{
+				"name": "options",
+				"type": "array",
+				"default": "['url', 'page', 'file', 'email', 'tel', 'anchor']",
+				"description": "Link types that can be selected. Available types: `anchor`, `custom`, `email`, `file`, `page`, `tel`, `url`"
+			},
+			{
+				"name": "autofocus",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
+			},
+			{
+				"name": "disabled",
+				"type": "bool",
+				"default": "false",
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -1088,13 +1211,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -1105,17 +1238,12 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"list": [
-			{
-				"name": "icon",
-				"type": "string|null",
-				"description": "Optional icon that will be shown at the end of the field"
-			},
 			{
 				"name": "marks",
 				"type": "array|bool|null",
@@ -1130,6 +1258,21 @@
 				"name": "toolbar",
 				"type": "array|bool|null",
 				"description": "Toolbar options, incl. `marks` (to narrow down which marks should have toolbar buttons), `nodes` (to narrow down which nodes should have toolbar dropdown entries) and `inline` to set the position of the toolbar (false = sticking on top of the field)"
+			},
+			{
+				"name": "after",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown after the input"
+			},
+			{
+				"name": "before",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown before the input"
+			},
+			{
+				"name": "icon",
+				"type": "string|null",
+				"description": "Optional icon that will be shown at the end of the field"
 			},
 			{
 				"name": "maxlength",
@@ -1153,20 +1296,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -1180,13 +1318,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -1197,7 +1345,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -1205,7 +1353,7 @@
 		"multiselect": [
 			{
 				"name": "accept",
-				"type": "string|null",
+				"type": "string",
 				"default": "options",
 				"description": "If set to `all`, any type of input is accepted. If set to `options` only the predefined options are accepted as input."
 			},
@@ -1222,21 +1370,21 @@
 			},
 			{
 				"name": "search",
-				"type": "array|bool|null",
+				"type": "array|bool",
 				"default": "true",
 				"description": "Enable/disable the search in the dropdown Also limit displayed items (display: 20) and set minimum number of characters to search (min: 3)"
 			},
 			{
-				"name": "separator",
-				"type": "string|null",
-				"default": ",",
-				"description": "Custom separator, which will be used to store a list of values in the content file"
-			},
-			{
 				"name": "sort",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, selected entries will be sorted according to their position in the dropdown"
+			},
+			{
+				"name": "separator",
+				"type": "string",
+				"default": ",",
+				"description": "Custom separator, which will be used to store a list of values in the content file"
 			},
 			{
 				"name": "max",
@@ -1255,20 +1403,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -1282,13 +1425,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -1299,37 +1452,12 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"number": [
-			{
-				"name": "after",
-				"type": "array|string|null",
-				"description": "Optional text that will be shown after the input"
-			},
-			{
-				"name": "before",
-				"type": "array|string|null",
-				"description": "Optional text that will be shown before the input"
-			},
-			{
-				"name": "default",
-				"type": "float|string|null",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
-			},
-			{
-				"name": "icon",
-				"type": "string|null",
-				"description": "Optional icon that will be shown at the end of the field"
-			},
-			{
-				"name": "placeholder",
-				"type": "array|string|null",
-				"description": "Optional placeholder value that will be shown when the field is empty"
-			},
 			{
 				"name": "max",
 				"type": "float|null",
@@ -1346,16 +1474,36 @@
 				"description": "Allowed incremental steps between numbers (i.e `0.5`) Use `any` to allow any decimal value."
 			},
 			{
+				"name": "after",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown after the input"
+			},
+			{
+				"name": "before",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown before the input"
+			},
+			{
+				"name": "icon",
+				"type": "string|null",
+				"description": "Optional icon that will be shown at the end of the field"
+			},
+			{
+				"name": "placeholder",
+				"type": "array|string|null",
+				"description": "Optional placeholder value that will be shown when the field is empty"
+			},
+			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -1369,13 +1517,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -1386,17 +1544,12 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"object": [
-			{
-				"name": "default",
-				"type": "array|null",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
-			},
 			{
 				"name": "empty",
 				"type": "array|string|null",
@@ -1404,19 +1557,21 @@
 			},
 			{
 				"name": "fields",
-				"type": "array|null"
+				"type": "array",
+				"default": "[]",
+				"description": "Fields setup for the form. Works just like fields in regular forms."
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -1430,13 +1585,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -1447,64 +1612,64 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"pagelist": [
 			{
-				"name": "create",
-				"type": "array|string|bool|null",
-				"description": "Templates that may be added or `false` to disable page creation"
-			},
-			{
-				"name": "status",
-				"type": "string|null",
-				"default": "all",
-				"description": "Filters the pages by their status"
-			},
-			{
-				"name": "template",
-				"type": "string|array|null",
-				"description": "Filters the list by a single template"
+				"name": "blueprints",
+				"type": "array|string|null",
+				"description": "Filters the list by one or more blueprints, which are also the options for new pages. With `except`, all other blueprints are listed and offered instead."
 			},
 			{
 				"name": "templates",
 				"type": "array|string|null",
-				"description": "Filters the list by templates and sets the template options for newly created pages"
+				"description": "Alias of `blueprints`: Filters the list by one or more blueprints, which are also the options for new pages. With `except`, all other blueprints are listed and offered instead."
+			},
+			{
+				"name": "template",
+				"type": "array|string|null",
+				"description": "Alias of `blueprints`: Filters the list by one or more blueprints, which are also the options for new pages. With `except`, all other blueprints are listed and offered instead."
+			},
+			{
+				"name": "create",
+				"type": "array|string|bool|null",
+				"description": "Blueprints that may be added or `false` to disable page creation"
+			},
+			{
+				"name": "status",
+				"type": "string",
+				"default": "all",
+				"description": "Filters the pages by their status"
 			},
 			{
 				"name": "templatesIgnore",
-				"type": "array|string|null",
+				"type": "array|string",
 				"default": "[]",
-				"description": "Excludes the given templates from the list"
+				"description": "Alias for the `except` list of the `blueprints` option"
 			},
 			{
-				"name": "batch",
-				"type": "bool|null",
-				"default": "false",
-				"description": "Show/hide the batch select interface"
+				"name": "text",
+				"type": "array|string|null",
+				"default": "{{ model.title }}",
+				"description": "Setup for the main text of each entry"
 			},
 			{
 				"name": "columns",
 				"type": "array|null",
-				"description": "Columns config for `layout: table`"
-			},
-			{
-				"name": "empty",
-				"type": "array|string|null",
-				"description": "Sets the text for the empty state box"
+				"description": "Columns config for `layout: table`. `false` hides a column, a string sets its label."
 			},
 			{
 				"name": "flip",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the order of the entries is reversed"
 			},
 			{
 				"name": "image",
-				"type": "array|string|false|null",
+				"type": "array|string|false",
 				"default": "[]",
 				"description": "Image options for each entry, a query string for the preview image or `false` to disable previews"
 			},
@@ -1514,21 +1679,10 @@
 				"description": "Info text shown next to or below the main text of each entry"
 			},
 			{
-				"name": "layout",
-				"type": "string|null",
-				"default": "list",
-				"description": "Switch the layout of the items. Available layouts: `list`, `cardlets`, `cards` and `table`"
-			},
-			{
 				"name": "limit",
-				"type": "int|null",
+				"type": "int",
 				"default": "20",
-				"description": "The number of entries that will be displayed on a single page. Afterwards pagination kicks in."
-			},
-			{
-				"name": "max",
-				"type": "int|null",
-				"description": "Sets the maximum number of allowed items in the field"
+				"description": "The number of entries that will be displayed at once. Afterwards pagination kicks in."
 			},
 			{
 				"name": "min",
@@ -1552,19 +1706,13 @@
 			},
 			{
 				"name": "search",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "Enables/disables the search"
 			},
 			{
-				"name": "size",
-				"type": "string|null",
-				"default": "auto",
-				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
-			},
-			{
 				"name": "sortable",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "If `true`, entries are sortable via drag & drop"
 			},
@@ -1574,10 +1722,32 @@
 				"description": "Sorts the entries by the given field and order (i.e. `title desc`) Drag & drop is disabled in this case"
 			},
 			{
-				"name": "text",
+				"name": "batch",
+				"type": "bool",
+				"default": "false",
+				"description": "Show/hide the batch select interface"
+			},
+			{
+				"name": "empty",
 				"type": "array|string|null",
-				"default": "{{ model.title }}",
-				"description": "Setup for the main text of each entry"
+				"description": "Sets the text for the empty state box"
+			},
+			{
+				"name": "layout",
+				"type": "string",
+				"default": "list",
+				"description": "Switch the layout of the items. Available layouts: `list`, `cardlets`, `cards` and `table`"
+			},
+			{
+				"name": "size",
+				"type": "string",
+				"default": "auto",
+				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
+			},
+			{
+				"name": "max",
+				"type": "int|null",
+				"description": "Sets the maximum number of allowed items in the field"
 			},
 			{
 				"name": "help",
@@ -1590,13 +1760,24 @@
 				"description": "The field label can be set as string or associative array with translations"
 			},
 			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
+			{
 				"name": "when",
 				"type": "array|null",
 				"description": "Conditions when the field will be shown"
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -1604,7 +1785,7 @@
 		"pagepicker": [
 			{
 				"name": "subpages",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Optionally include subpages of pages"
 			},
@@ -1615,8 +1796,8 @@
 			},
 			{
 				"name": "image",
-				"type": "array|null",
-				"description": "Image settings for each item"
+				"type": "array|string|false|null",
+				"description": "Image settings for each item, a query string for the preview image or `false` to disable previews"
 			},
 			{
 				"name": "info",
@@ -1624,16 +1805,56 @@
 				"description": "Info text for each item"
 			},
 			{
-				"name": "layout",
+				"name": "link",
+				"type": "bool",
+				"default": "true",
+				"description": "Whether each item should be clickable"
+			},
+			{
+				"name": "multiple",
+				"type": "bool",
+				"default": "true",
+				"description": "If `false`, only a single one can be selected"
+			},
+			{
+				"name": "picker",
+				"type": "array",
+				"default": "[]",
+				"description": "Additional picker dialog props { image, layout, size }"
+			},
+			{
+				"name": "query",
 				"type": "string|null",
+				"description": "Query for the items to be included in the picker"
+			},
+			{
+				"name": "search",
+				"type": "bool",
+				"default": "true",
+				"description": "Enable/disable the search field in the picker"
+			},
+			{
+				"name": "store",
+				"type": "string",
+				"default": "uuid",
+				"description": "Whether to store `uuid` or `id` in the content file of the model"
+			},
+			{
+				"name": "text",
+				"type": "string|null",
+				"description": "Main text for each item"
+			},
+			{
+				"name": "layout",
+				"type": "string",
 				"default": "list",
 				"description": "Switch the layout of the items. Available layouts: `list`, `cardlets`, `cards` and `table`"
 			},
 			{
-				"name": "link",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Whether each item should be clickable"
+				"name": "size",
+				"type": "string",
+				"default": "auto",
+				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
 			},
 			{
 				"name": "max",
@@ -1646,61 +1867,16 @@
 				"description": "Sets the minimum number of required items in the field"
 			},
 			{
-				"name": "multiple",
-				"type": "bool|null",
-				"default": "true",
-				"description": "If `false`, only a single one can be selected"
-			},
-			{
-				"name": "picker",
-				"type": "array|null",
-				"default": "[]",
-				"description": "Additional picker dialog props { image, layout, size }"
-			},
-			{
-				"name": "query",
-				"type": "string|null",
-				"description": "Query for the items to be included in the picker"
-			},
-			{
-				"name": "search",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Enable/disable the search field in the picker"
-			},
-			{
-				"name": "size",
-				"type": "string|null",
-				"default": "auto",
-				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
-			},
-			{
-				"name": "store",
-				"type": "string|null",
-				"default": "uuid",
-				"description": "Whether to store `uuid` or `id` in the content file of the model"
-			},
-			{
-				"name": "text",
-				"type": "string|null",
-				"description": "Main text for each item"
-			},
-			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -1714,13 +1890,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -1731,12 +1917,18 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"password": [
+			{
+				"name": "icon",
+				"type": "string|null",
+				"default": "key",
+				"description": "Optional icon that will be shown at the end of the field"
+			},
 			{
 				"name": "after",
 				"type": "array|string|null",
@@ -1755,30 +1947,30 @@
 			{
 				"name": "converter",
 				"type": "string|null",
-				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `lower`, `upper`, `ucfirst`, `slug`"
+				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `label`, `lower`, `slug`, `ucfirst`, `upper`"
 			},
 			{
 				"name": "counter",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Shows or hides the character counter in the top right corner"
 			},
 			{
 				"name": "font",
-				"type": "string|null",
+				"type": "string",
 				"default": "sans-serif",
 				"description": "Sets the font family (sans or monospace)"
-			},
-			{
-				"name": "icon",
-				"type": "string|null",
-				"default": "key",
-				"description": "Optional icon that will be shown at the end of the field"
 			},
 			{
 				"name": "pattern",
 				"type": "string|null",
 				"description": "A regular expression, which will be used to validate the input"
+			},
+			{
+				"name": "preselect",
+				"type": "bool",
+				"default": "false",
+				"description": "Focuses the input and selects its value when the form loads"
 			},
 			{
 				"name": "maxlength",
@@ -1802,20 +1994,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -1829,13 +2016,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -1846,7 +2043,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -1854,7 +2051,7 @@
 		"radio": [
 			{
 				"name": "columns",
-				"type": "int|null",
+				"type": "int",
 				"default": "1",
 				"description": "Arranges the inputs in the given number of columns"
 			},
@@ -1865,20 +2062,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -1892,13 +2084,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -1909,47 +2111,23 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"range": [
 			{
-				"name": "tooltip",
-				"type": "array|bool|null",
-				"default": "true"
-			},
-			{
-				"name": "after",
-				"type": "array|string|null",
-				"description": "Optional text that will be shown after the input"
-			},
-			{
-				"name": "before",
-				"type": "array|string|null",
-				"description": "Optional text that will be shown before the input"
-			},
-			{
-				"name": "default",
-				"type": "float|string|null",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
-			},
-			{
-				"name": "icon",
-				"type": "string|null",
-				"description": "Optional icon that will be shown at the end of the field"
-			},
-			{
-				"name": "placeholder",
-				"type": "array|string|null",
-				"description": "Optional placeholder value that will be shown when the field is empty"
-			},
-			{
 				"name": "max",
 				"type": "float|null",
 				"default": "100",
 				"description": "The highest allowed number"
+			},
+			{
+				"name": "tooltip",
+				"type": "array|bool",
+				"default": "true",
+				"description": "Enables/disables the tooltip and sets the `before` and `after` values"
 			},
 			{
 				"name": "min",
@@ -1962,52 +2140,15 @@
 				"description": "Allowed incremental steps between numbers (i.e `0.5`) Use `any` to allow any decimal value."
 			},
 			{
-				"name": "autofocus",
-				"type": "bool|null",
-				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "disabled",
-				"type": "bool|null",
-				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
-			},
-			{
-				"name": "help",
+				"name": "after",
 				"type": "array|string|null",
-				"description": "Optional help text below the field"
+				"description": "Optional text that will be shown after the input"
 			},
 			{
-				"name": "label",
+				"name": "before",
 				"type": "array|string|null",
-				"description": "The field label can be set as string or associative array with translations"
+				"description": "Optional text that will be shown before the input"
 			},
-			{
-				"name": "required",
-				"type": "bool|null",
-				"default": "false",
-				"description": "If `true`, the field has to be filled in correctly to be saved."
-			},
-			{
-				"name": "translate",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Should the field be translatable?"
-			},
-			{
-				"name": "when",
-				"type": "array|null",
-				"description": "Conditions when the field will be shown"
-			},
-			{
-				"name": "width",
-				"type": "string|null",
-				"default": "1/1",
-				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
-			}
-		],
-		"select": [
 			{
 				"name": "icon",
 				"type": "string|null",
@@ -2016,30 +2157,19 @@
 			{
 				"name": "placeholder",
 				"type": "array|string|null",
-				"default": "—",
-				"description": "Text shown when no option is selected yet"
-			},
-			{
-				"name": "options",
-				"type": "array|string|null",
-				"description": "An array with options"
+				"description": "Optional placeholder value that will be shown when the field is empty"
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -2053,13 +2183,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -2070,7 +2210,80 @@
 			},
 			{
 				"name": "width",
+				"type": "string",
+				"default": "1/1",
+				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
+			}
+		],
+		"select": [
+			{
+				"name": "placeholder",
+				"type": "array|string|null",
+				"default": "—",
+				"description": "Text shown when no option is selected yet"
+			},
+			{
+				"name": "icon",
 				"type": "string|null",
+				"description": "Optional icon that will be shown at the end of the field"
+			},
+			{
+				"name": "options",
+				"type": "array|string|null",
+				"description": "An array with options"
+			},
+			{
+				"name": "autofocus",
+				"type": "bool",
+				"default": "false",
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
+			},
+			{
+				"name": "disabled",
+				"type": "bool",
+				"default": "false",
+				"description": "If `true`, the field is no longer editable"
+			},
+			{
+				"name": "help",
+				"type": "array|string|null",
+				"description": "Optional help text below the field"
+			},
+			{
+				"name": "label",
+				"type": "array|string|null",
+				"description": "The field label can be set as string or associative array with translations"
+			},
+			{
+				"name": "required",
+				"type": "bool",
+				"default": "false",
+				"description": "If `true`, the field has to be filled in correctly to be saved."
+			},
+			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
+			{
+				"name": "when",
+				"type": "array|null",
+				"description": "Conditions when the field will be shown"
+			},
+			{
+				"name": "width",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -2080,6 +2293,18 @@
 				"name": "allow",
 				"type": "string|null",
 				"description": "Set of characters allowed in the slug"
+			},
+			{
+				"name": "counter",
+				"type": "bool",
+				"default": "false",
+				"description": "Shows or hides the character counter in the top right corner"
+			},
+			{
+				"name": "icon",
+				"type": "string|null",
+				"default": "url",
+				"description": "Optional icon that will be shown at the end of the field"
 			},
 			{
 				"name": "path",
@@ -2093,7 +2318,7 @@
 			},
 			{
 				"name": "wizard",
-				"type": "array|bool|null",
+				"type": "array|bool",
 				"default": "false",
 				"description": "Set to object with keys `field` and `text` to add button to generate from another field"
 			},
@@ -2115,30 +2340,24 @@
 			{
 				"name": "converter",
 				"type": "string|null",
-				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `lower`, `upper`, `ucfirst`, `slug`"
-			},
-			{
-				"name": "counter",
-				"type": "bool|null",
-				"default": "false",
-				"description": "Shows or hides the character counter in the top right corner"
+				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `label`, `lower`, `slug`, `ucfirst`, `upper`"
 			},
 			{
 				"name": "font",
-				"type": "string|null",
+				"type": "string",
 				"default": "sans-serif",
 				"description": "Sets the font family (sans or monospace)"
-			},
-			{
-				"name": "icon",
-				"type": "string|null",
-				"default": "url",
-				"description": "Optional icon that will be shown at the end of the field"
 			},
 			{
 				"name": "pattern",
 				"type": "string|null",
 				"description": "A regular expression, which will be used to validate the input"
+			},
+			{
+				"name": "preselect",
+				"type": "bool",
+				"default": "false",
+				"description": "Focuses the input and selects its value when the form loads"
 			},
 			{
 				"name": "maxlength",
@@ -2162,20 +2381,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -2189,13 +2403,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -2206,7 +2430,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -2214,13 +2438,13 @@
 		"stats": [
 			{
 				"name": "reports",
-				"type": "array|string|null",
+				"type": "array|string",
 				"default": "[]",
 				"description": "Array or query string for reports. Each report needs a `label` and `value` and can have additional `info`, `link`, `icon` and `theme` settings."
 			},
 			{
 				"name": "size",
-				"type": "string|null",
+				"type": "string",
 				"default": "large",
 				"description": "The size of the report cards. Available sizes: `tiny`, `small`, `medium`, `large`"
 			},
@@ -2235,37 +2459,43 @@
 				"description": "The field label can be set as string or associative array with translations"
 			},
 			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
+				"name": "translate",
+				"type": "bool",
+				"default": "true",
+				"description": "Should the field be translatable?"
+			},
+			{
 				"name": "when",
 				"type": "array|null",
 				"description": "Conditions when the field will be shown"
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"structure": [
 			{
+				"name": "limit",
+				"type": "int|null",
+				"description": "The number of entries that will be displayed on a single page. Afterwards pagination kicks in."
+			},
+			{
 				"name": "batch",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "Show/hide the batch select interface"
 			},
 			{
-				"name": "columns",
-				"type": "array|null",
-				"description": "Columns definition for the table"
-			},
-			{
-				"name": "default",
-				"type": "array|null",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
-			},
-			{
 				"name": "duplicate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Allow duplicating items in the field"
 			},
@@ -2276,12 +2506,9 @@
 			},
 			{
 				"name": "fields",
-				"type": "array|null"
-			},
-			{
-				"name": "limit",
-				"type": "int|null",
-				"description": "The number of entries that will be displayed on a single page. Afterwards pagination kicks in."
+				"type": "array",
+				"default": "[]",
+				"description": "Fields setup for the form. Works just like fields in regular forms."
 			},
 			{
 				"name": "max",
@@ -2295,13 +2522,13 @@
 			},
 			{
 				"name": "prepend",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If activated, new items will be added at the start"
 			},
 			{
 				"name": "sortable",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "If `true`, entries are sortable via drag & drop"
 			},
@@ -2311,16 +2538,21 @@
 				"description": "Sorts the entries by the given field and order (i.e. `title desc`) Drag & drop is disabled in this case"
 			},
 			{
+				"name": "columns",
+				"type": "array|null",
+				"description": "Columns definition for the table. `false` hides a column, a string sets its label."
+			},
+			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -2334,13 +2566,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -2351,7 +2593,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -2359,7 +2601,7 @@
 		"tags": [
 			{
 				"name": "accept",
-				"type": "string|null",
+				"type": "string",
 				"default": "all",
 				"description": "If set to `all`, any type of input is accepted. If set to `options` only the predefined options are accepted as input."
 			},
@@ -2376,21 +2618,21 @@
 			},
 			{
 				"name": "search",
-				"type": "array|bool|null",
+				"type": "array|bool",
 				"default": "true",
 				"description": "Enable/disable the search in the dropdown Also limit displayed items (display: 20) and set minimum number of characters to search (min: 3)"
 			},
 			{
-				"name": "separator",
-				"type": "string|null",
-				"default": ",",
-				"description": "Custom separator, which will be used to store a list of values in the content file"
-			},
-			{
 				"name": "sort",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, selected entries will be sorted according to their position in the dropdown"
+			},
+			{
+				"name": "separator",
+				"type": "string",
+				"default": ",",
+				"description": "Custom separator, which will be used to store a list of values in the content file"
 			},
 			{
 				"name": "max",
@@ -2409,20 +2651,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -2436,13 +2673,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -2453,22 +2700,34 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"tel": [
 			{
-				"name": "after",
-				"type": "array|string|null",
-				"description": "Optional text that will be shown after the input"
-			},
-			{
 				"name": "autocomplete",
 				"type": "string|null",
 				"default": "tel",
 				"description": "Sets the HTML5 autocomplete mode for the input"
+			},
+			{
+				"name": "counter",
+				"type": "bool",
+				"default": "false",
+				"description": "Shows or hides the character counter in the top right corner"
+			},
+			{
+				"name": "icon",
+				"type": "string|null",
+				"default": "phone",
+				"description": "Optional icon that will be shown at the end of the field"
+			},
+			{
+				"name": "after",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown after the input"
 			},
 			{
 				"name": "before",
@@ -2478,30 +2737,24 @@
 			{
 				"name": "converter",
 				"type": "string|null",
-				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `lower`, `upper`, `ucfirst`, `slug`"
-			},
-			{
-				"name": "counter",
-				"type": "bool|null",
-				"default": "false",
-				"description": "Shows or hides the character counter in the top right corner"
+				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `label`, `lower`, `slug`, `ucfirst`, `upper`"
 			},
 			{
 				"name": "font",
-				"type": "string|null",
+				"type": "string",
 				"default": "sans-serif",
 				"description": "Sets the font family (sans or monospace)"
-			},
-			{
-				"name": "icon",
-				"type": "string|null",
-				"default": "phone",
-				"description": "Optional icon that will be shown at the end of the field"
 			},
 			{
 				"name": "pattern",
 				"type": "string|null",
 				"description": "A regular expression, which will be used to validate the input"
+			},
+			{
+				"name": "preselect",
+				"type": "bool",
+				"default": "false",
+				"description": "Focuses the input and selects its value when the form loads"
 			},
 			{
 				"name": "maxlength",
@@ -2525,20 +2778,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -2552,13 +2800,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -2569,7 +2827,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -2593,17 +2851,17 @@
 			{
 				"name": "converter",
 				"type": "string|null",
-				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `lower`, `upper`, `ucfirst`, `slug`"
+				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `label`, `lower`, `slug`, `ucfirst`, `upper`"
 			},
 			{
 				"name": "counter",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Shows or hides the character counter in the top right corner"
 			},
 			{
 				"name": "font",
-				"type": "string|null",
+				"type": "string",
 				"default": "sans-serif",
 				"description": "Sets the font family (sans or monospace)"
 			},
@@ -2616,6 +2874,12 @@
 				"name": "pattern",
 				"type": "string|null",
 				"description": "A regular expression, which will be used to validate the input"
+			},
+			{
+				"name": "preselect",
+				"type": "bool",
+				"default": "false",
+				"description": "Focuses the input and selects its value when the form loads"
 			},
 			{
 				"name": "maxlength",
@@ -2639,20 +2903,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -2666,13 +2925,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -2683,7 +2952,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -2691,15 +2960,9 @@
 		"textarea": [
 			{
 				"name": "buttons",
-				"type": "array|bool|null",
+				"type": "array|bool",
 				"default": "true",
 				"description": "Enables/disables the format buttons. Can either be `true`/`false` or a list of allowed buttons. Available buttons: `headlines`, `italic`, `bold`, `link`, `email`, `file`, `code`, `ul`, `ol` (as well as `|` for a divider)"
-			},
-			{
-				"name": "counter",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Shows or hides the character counter in the top right corner"
 			},
 			{
 				"name": "files",
@@ -2707,10 +2970,31 @@
 				"description": "Sets the options for the files picker"
 			},
 			{
-				"name": "font",
+				"name": "size",
 				"type": "string|null",
+				"description": "Changes the size of the textarea. Available sizes: `small`, `medium`, `large`, `huge`"
+			},
+			{
+				"name": "counter",
+				"type": "bool",
+				"default": "true",
+				"description": "Shows or hides the character counter in the top right corner"
+			},
+			{
+				"name": "font",
+				"type": "string",
 				"default": "sans-serif",
 				"description": "Sets the font family (sans or monospace)"
+			},
+			{
+				"name": "icon",
+				"type": "string|null",
+				"description": "Optional icon that will be shown at the end of the field"
+			},
+			{
+				"name": "uploads",
+				"type": "mixed",
+				"description": "Sets the upload options for linked files: a blueprint name or `blueprint` and `parent` (`template` is an alias for `blueprint`)"
 			},
 			{
 				"name": "maxlength",
@@ -2723,9 +3007,9 @@
 				"description": "Minimum number of required characters"
 			},
 			{
-				"name": "size",
-				"type": "string|null",
-				"description": "Changes the size of the textarea. Available sizes: `small`, `medium`, `large`, `huge`"
+				"name": "placeholder",
+				"type": "array|string|null",
+				"description": "Optional placeholder value that will be shown when the field is empty"
 			},
 			{
 				"name": "spellcheck",
@@ -2733,26 +3017,16 @@
 				"description": "If `false`, spellcheck will be switched off"
 			},
 			{
-				"name": "uploads",
-				"type": "mixed",
-				"description": "Sets the upload options for linked files"
-			},
-			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -2766,13 +3040,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -2783,21 +3067,15 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"time": [
 			{
-				"name": "notation",
-				"type": "int|null",
-				"default": "24",
-				"description": "`12` or `24` hour notation. If `12`, an AM/PM selector will be shown. If `display` is defined, that option will take priority."
-			},
-			{
 				"name": "display",
-				"type": "string|null",
+				"type": "array|string|null",
 				"description": "Custom format (dayjs tokens: `HH`, `hh`, `mm`, `ss`, `a`) that is used to display the field in the Panel"
 			},
 			{
@@ -2823,27 +3101,44 @@
 				"description": "Earliest time, which can be selected/saved (H:i or H:i:s)"
 			},
 			{
+				"name": "notation",
+				"type": "int",
+				"default": "24",
+				"description": "`12` or `24` hour notation. If `12`, an AM/PM selector will be shown. If `display` is defined, that option will take priority."
+			},
+			{
 				"name": "step",
-				"type": "array|int|string|null",
+				"type": "array",
 				"default": "['size' => 5, 'unit' => 'minute']",
 				"description": "Round to the nearest: sub-options for `unit` (minute) and `size` (5)"
 			},
 			{
-				"name": "autofocus",
-				"type": "bool|null",
-				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
+				"name": "times",
+				"type": "bool",
+				"default": "true",
+				"description": "Activate/deactivate the times dropdown"
 			},
 			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"name": "after",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown after the input"
+			},
+			{
+				"name": "before",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown before the input"
+			},
+			{
+				"name": "autofocus",
+				"type": "bool",
+				"default": "false",
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -2857,13 +3152,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -2874,12 +3179,17 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"toggle": [
+			{
+				"name": "text",
+				"type": "array|string|null",
+				"description": "Sets the text next to the toggle. The text can be a string or an array of two options. The first one is the negative text and the second one the positive. The text will automatically switch when the toggle is triggered."
+			},
 			{
 				"name": "after",
 				"type": "array|string|null",
@@ -2896,26 +3206,16 @@
 				"description": "Optional icon that will be shown at the end of the field"
 			},
 			{
-				"name": "text",
-				"type": "array|string|null",
-				"description": "Sets the text next to the toggle. The text can be a string or an array of two options. The first one is the negative text and the second one the positive. The text will automatically switch when the toggle is triggered."
-			},
-			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -2929,13 +3229,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -2946,7 +3256,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -2954,21 +3264,21 @@
 		"toggles": [
 			{
 				"name": "grow",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Toggles will automatically span the full width of the field. With the grow option, you can disable this behaviour for a more compact layout."
 			},
 			{
 				"name": "labels",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "If `false` all labels will be hidden for icon-only toggles."
 			},
 			{
-				"name": "resettable",
-				"type": "bool|null",
+				"name": "reset",
+				"type": "bool",
 				"default": "true",
-				"description": "A toggle can be deactivated on click. If resettable is `false` deactivating a toggle is no longer possible."
+				"description": "A toggle can be deactivated on click. If reset is `false` deactivating a toggle is no longer possible."
 			},
 			{
 				"name": "options",
@@ -2977,20 +3287,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -3004,13 +3309,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -3021,22 +3336,40 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"url": [
 			{
-				"name": "after",
-				"type": "array|string|null",
-				"description": "Optional text that will be shown after the input"
-			},
-			{
 				"name": "autocomplete",
 				"type": "string|null",
 				"default": "url",
 				"description": "Sets the HTML5 autocomplete mode for the input"
+			},
+			{
+				"name": "counter",
+				"type": "bool",
+				"default": "false",
+				"description": "Shows or hides the character counter in the top right corner"
+			},
+			{
+				"name": "icon",
+				"type": "string|null",
+				"default": "url",
+				"description": "Optional icon that will be shown at the end of the field"
+			},
+			{
+				"name": "placeholder",
+				"type": "array|string|null",
+				"default": "https://example.com",
+				"description": "Optional placeholder value that will be shown when the field is empty"
+			},
+			{
+				"name": "after",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown after the input"
 			},
 			{
 				"name": "before",
@@ -3046,30 +3379,24 @@
 			{
 				"name": "converter",
 				"type": "string|null",
-				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `lower`, `upper`, `ucfirst`, `slug`"
-			},
-			{
-				"name": "counter",
-				"type": "bool|null",
-				"default": "false",
-				"description": "Shows or hides the character counter in the top right corner"
+				"description": "The field value will be converted with the selected converter before the value gets saved. Available converters: `label`, `lower`, `slug`, `ucfirst`, `upper`"
 			},
 			{
 				"name": "font",
-				"type": "string|null",
+				"type": "string",
 				"default": "sans-serif",
 				"description": "Sets the font family (sans or monospace)"
-			},
-			{
-				"name": "icon",
-				"type": "string|null",
-				"default": "url",
-				"description": "Optional icon that will be shown at the end of the field"
 			},
 			{
 				"name": "pattern",
 				"type": "string|null",
 				"description": "A regular expression, which will be used to validate the input"
+			},
+			{
+				"name": "preselect",
+				"type": "bool",
+				"default": "false",
+				"description": "Focuses the input and selects its value when the form loads"
 			},
 			{
 				"name": "maxlength",
@@ -3082,32 +3409,21 @@
 				"description": "Minimum number of required characters"
 			},
 			{
-				"name": "placeholder",
-				"type": "array|string|null",
-				"default": "https://example.com",
-				"description": "Optional placeholder value that will be shown when the field is empty"
-			},
-			{
 				"name": "spellcheck",
 				"type": "bool|null",
 				"description": "If `false`, spellcheck will be switched off"
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -3121,13 +3437,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -3138,7 +3464,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
@@ -3151,8 +3477,8 @@
 			},
 			{
 				"name": "image",
-				"type": "array|null",
-				"description": "Image settings for each item"
+				"type": "array|string|false|null",
+				"description": "Image settings for each item, a query string for the preview image or `false` to disable previews"
 			},
 			{
 				"name": "info",
@@ -3160,16 +3486,56 @@
 				"description": "Info text for each item"
 			},
 			{
-				"name": "layout",
+				"name": "link",
+				"type": "bool",
+				"default": "true",
+				"description": "Whether each item should be clickable"
+			},
+			{
+				"name": "multiple",
+				"type": "bool",
+				"default": "true",
+				"description": "If `false`, only a single one can be selected"
+			},
+			{
+				"name": "picker",
+				"type": "array",
+				"default": "[]",
+				"description": "Additional picker dialog props { image, layout, size }"
+			},
+			{
+				"name": "query",
 				"type": "string|null",
+				"description": "Query for the items to be included in the picker"
+			},
+			{
+				"name": "search",
+				"type": "bool",
+				"default": "true",
+				"description": "Enable/disable the search field in the picker"
+			},
+			{
+				"name": "store",
+				"type": "string",
+				"default": "uuid",
+				"description": "Whether to store `uuid` or `id` in the content file of the model"
+			},
+			{
+				"name": "text",
+				"type": "string|null",
+				"description": "Main text for each item"
+			},
+			{
+				"name": "layout",
+				"type": "string",
 				"default": "list",
 				"description": "Switch the layout of the items. Available layouts: `list`, `cardlets`, `cards` and `table`"
 			},
 			{
-				"name": "link",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Whether each item should be clickable"
+				"name": "size",
+				"type": "string",
+				"default": "auto",
+				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
 			},
 			{
 				"name": "max",
@@ -3182,61 +3548,16 @@
 				"description": "Sets the minimum number of required items in the field"
 			},
 			{
-				"name": "multiple",
-				"type": "bool|null",
-				"default": "true",
-				"description": "If `false`, only a single one can be selected"
-			},
-			{
-				"name": "picker",
-				"type": "array|null",
-				"default": "[]",
-				"description": "Additional picker dialog props { image, layout, size }"
-			},
-			{
-				"name": "query",
-				"type": "string|null",
-				"description": "Query for the items to be included in the picker"
-			},
-			{
-				"name": "search",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Enable/disable the search field in the picker"
-			},
-			{
-				"name": "size",
-				"type": "string|null",
-				"default": "auto",
-				"description": "Size for `layout: cards`. Available sizes: `auto`, `tiny`, `small`, `medium`, `large`, `huge`, `full`"
-			},
-			{
-				"name": "store",
-				"type": "string|null",
-				"default": "uuid",
-				"description": "Whether to store `uuid` or `id` in the content file of the model"
-			},
-			{
-				"name": "text",
-				"type": "string|null",
-				"description": "Main text for each item"
-			},
-			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -3250,13 +3571,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -3267,18 +3598,12 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
 		],
 		"writer": [
-			{
-				"name": "counter",
-				"type": "bool|null",
-				"default": "true",
-				"description": "Shows or hides the character counter in the top right corner"
-			},
 			{
 				"name": "headings",
 				"type": "array|null",
@@ -3287,14 +3612,15 @@
 			},
 			{
 				"name": "inline",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "Enables inline mode, which will not wrap new lines in paragraphs and creates hard breaks instead."
 			},
 			{
-				"name": "icon",
-				"type": "string|null",
-				"description": "Optional icon that will be shown at the end of the field"
+				"name": "counter",
+				"type": "bool",
+				"default": "true",
+				"description": "Shows or hides the character counter in the top right corner"
 			},
 			{
 				"name": "marks",
@@ -3312,6 +3638,21 @@
 				"description": "Toolbar options, incl. `marks` (to narrow down which marks should have toolbar buttons), `nodes` (to narrow down which nodes should have toolbar dropdown entries) and `inline` to set the position of the toolbar (false = sticking on top of the field)"
 			},
 			{
+				"name": "after",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown after the input"
+			},
+			{
+				"name": "before",
+				"type": "array|string|null",
+				"description": "Optional text that will be shown before the input"
+			},
+			{
+				"name": "icon",
+				"type": "string|null",
+				"description": "Optional icon that will be shown at the end of the field"
+			},
+			{
 				"name": "maxlength",
 				"type": "int|null",
 				"description": "Maximum number of allowed characters"
@@ -3333,20 +3674,15 @@
 			},
 			{
 				"name": "autofocus",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "Sets the focus on this field when the form loads. Only the first field with this label gets"
-			},
-			{
-				"name": "default",
-				"type": "mixed",
-				"description": "Default value for the field, which will be used when a page/file/user is created"
+				"description": "Sets the focus on this field when the form loads. Only the first field with this option gets focus"
 			},
 			{
 				"name": "disabled",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
-				"description": "If `true`, the field is no longer editable and will not be saved"
+				"description": "If `true`, the field is no longer editable"
 			},
 			{
 				"name": "help",
@@ -3360,13 +3696,23 @@
 			},
 			{
 				"name": "required",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "false",
 				"description": "If `true`, the field has to be filled in correctly to be saved."
 			},
 			{
+				"name": "validate",
+				"type": "array|string|null",
+				"description": "Additional validator rules for the value, e.g. `email` or `['minLength' => 3]`"
+			},
+			{
+				"name": "default",
+				"type": "mixed",
+				"description": "Default value for the field, which will be used when a page/file/user is created"
+			},
+			{
 				"name": "translate",
-				"type": "bool|null",
+				"type": "bool",
 				"default": "true",
 				"description": "Should the field be translatable?"
 			},
@@ -3377,7 +3723,7 @@
 			},
 			{
 				"name": "width",
-				"type": "string|null",
+				"type": "string",
 				"default": "1/1",
 				"description": "The width of the field in the field grid. Available widths: `1/1`, `1/2`, `1/3`, `1/4`, `2/3`, `3/4`"
 			}
