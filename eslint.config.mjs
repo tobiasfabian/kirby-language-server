@@ -5,7 +5,7 @@ import stylistic from '@stylistic/eslint-plugin'
 
 export default defineConfig([
 	{
-		ignores: ["Kirby.novaextension/Server/**"],
+		ignores: ["Kirby.novaextension/Server/**", "Kirby.zedextension/server.cjs", "Kirby.zedextension/target/**"],
 	},
 	{
 		files: ["**/*.{js,mjs,cjs}"],

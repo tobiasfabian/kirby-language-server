@@ -1,3 +1,7 @@
 node_modules
 .DS_Store
 /Kirby.novaextension/Server/
+/Kirby.zedextension/server.cjs
+/Kirby.zedextension/target/
+/Kirby.zedextension/extension.wasm
+/Kirby.zedextension/Cargo.lock

@@ -1,0 +1,11 @@
+id = "kirby"
+name = "Kirby"
+version = "0.1.0"
+schema_version = 1
+authors = ["Tobias Wolf"]
+description = "Completion, navigation and warnings for Kirby CMS 6 projects: snippets, collections, translations, assets, templates and blueprints."
+repository = "https://github.com/tobiasfabian/kirby-language-server"
+
+[language_servers.kirby-language-server]
+name = "Kirby Language Server"
+languages = ["PHP", "YAML"]

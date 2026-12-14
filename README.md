@@ -59,6 +59,27 @@ nova extension activate Kirby.novaextension
 
 The extension needs Node.js 18 or newer. It looks for `node` through the login shell (nvm and Homebrew work); a different path can be set in the extension settings.
 
+## Use it in Zed
+
+Zed builds extensions with Rust, installed with [rustup](https://rustup.rs).
+
+```bash
+npm install
+npm run build
+```
+
+`npm run build` copies the server into `Kirby.zedextension/`, which compiles it in. Then in Zed: **zed: install dev extension** and choose `Kirby.zedextension`. After a new build, **Rebuild** the extension on the Extensions page.
+
+The server runs with Zed's own Node.js. For PHP, add it next to PHP's language server in Zed's settings:
+
+```json
+"languages": {
+	"PHP": { "language_servers": ["intelephense", "kirby-language-server", "..."] }
+}
+```
+
+`"lsp": { "kirby-language-server": { "binary": { "path": "/path/to/node", "arguments": ["/path/to/server.cjs", "--stdio"] } } }` runs a different node or server, e.g. the build of `npm run dev`. Messages are in **zed: open log**.
+
 ## Develop
 
 - `npm run dev`: rebuilds the server on every change

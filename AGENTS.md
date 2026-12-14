@@ -1,10 +1,10 @@
 # AGENTS.md
 
-A language server for Kirby CMS projects (`src/`) and the Nova extension that starts it (`Kirby.novaextension/`).
+A language server for Kirby CMS projects (`src/`) and the Nova and Zed extensions that start it (`Kirby.novaextension/`, `Kirby.zedextension/`).
 
 ## Commands
 
-- `npm run build`: bundles `src/server.js` into `Kirby.novaextension/Server/server.cjs`
+- `npm run build`: bundles `src/server.js` into `Kirby.novaextension/Server/server.cjs` and copies it to `Kirby.zedextension/server.cjs`, which the Zed extension compiles in (`include_bytes!`), so build before installing or rebuilding it in Zed
 - `npm test`: unit tests and an LSP test against the built server; build first
 - `npm run lint`: ESLint
 - `npm run read-kirby -- path/to/kirby`: regenerates `src/field-properties.json` (the options of each field type), `src/field-methods.json` (Kirby's field methods), `src/query-classes.json` (the methods and return types of the classes queries use) and `src/icons.json` (the Panel's icons) from a Kirby 6 checkout
