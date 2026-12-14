@@ -8,6 +8,7 @@
 import { isMap, isPair, isScalar, isSeq, parseDocument, visit } from 'yaml';
 import methods from './field-methods.json' with { type: 'json' };
 import properties from './field-properties.json' with { type: 'json' };
+import icons from './icons.json' with { type: 'json' };
 
 // Kirby 6 field types (pages, files and users are deprecated aliases)
 const FIELD_TYPES = [
@@ -911,6 +912,74 @@ const OPTION_VALUES = {
  */
 export function optionValues(type, option) {
 	return OPTION_VALUES[ALIASES[type] ?? type]?.[option] ?? [];
+}
+
+/**
+ * The names of the Panel's icons
+ * @returns {string[]}
+ */
+export function iconNames() {
+	return icons.icons;
+}
+
+// Maps whose keys are names, so `icon:` in them is a field, column … called icon:
+// fields, tabs and sections, the columns of a structure and options of a select
+const NAMED_KEYS = new Set([...SHORTHAND_CONTAINERS, 'columns', 'options']);
+
+/**
+ * If the cursor is in the value of an `icon:` key (of a field, tab, section, fieldset,
+ * `image:` or an option of toggles), returns the part typed so far and where it starts.
+ * Left out when `icon` is a name: a field, column or option called icon.
+ * @param {string} text
+ * @param {number} offset
+ * @returns {{ prefix: string, start: number } | null}
+ */
+export function iconContext(text, offset) {
+	const { before, lines } = positionInfo(text, offset);
+	const match = before.match(/^(\s*)(-\s+)?icon:[ \t]+(["']?)([\w-]*)$/);
+
+	if (match === null) {
+		return null;
+	}
+
+	const parent = match[2] === undefined ? ancestors(lines, lines.length - 1, match[1].length)[0] : undefined;
+
+	if (parent !== undefined && NAMED_KEYS.has(parent.key) === true) {
+		return null;
+	}
+
+	return { prefix: match[4], start: offset - match[4].length };
+}
+
+// Keys whose string Kirby looks up as a translation key first (`I18n::translate($key, $key)`):
+// the label, help … of fields (src/Form/Mixin), the title of a blueprint, the label of a tab,
+// the text and info of options and pagelist entries, the text and title of buttons
+const TRANSLATED_KEYS = new Set(['label', 'title', 'help', 'placeholder', 'before', 'after', 'empty', 'text', 'info']);
+
+/**
+ * If the cursor is in a value that may be a translation key (`label: ▮`, also the
+ * wildcard of a language map: `label: { "*": ▮ }`), returns the part typed so far and where it starts.
+ * Left out when the key is a name (a field called label) or the value is no plain key (has spaces or `{{`).
+ * @param {string} text
+ * @param {number} offset
+ * @returns {{ prefix: string, start: number } | null}
+ */
+export function translationContext(text, offset) {
+	const { before, lines } = positionInfo(text, offset);
+	const match = before.match(/^(\s*)(-\s+)?(?:([\w-]+)|(["'])\*\4):[ \t]+(["']?)([\w.-]*)$/);
+
+	if (match === null) {
+		return null;
+	}
+
+	const keys = ancestors(lines, lines.length - 1, match[1].length);
+	const parent = match[2] === undefined ? keys[0] : undefined;
+	const translated = match[3] === undefined
+		// `"*":` in the map of a translated key (not of a field called label)
+		? match[2] === undefined && TRANSLATED_KEYS.has(parent?.key) && NAMED_KEYS.has(keys[1]?.key) === false
+		: TRANSLATED_KEYS.has(match[3]) && NAMED_KEYS.has(parent?.key) === false;
+
+	return translated === true ? { prefix: match[6], start: offset - match[6].length } : null;
 }
 
 /**

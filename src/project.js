@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
-import { arrayEntries, closingBracket, lineAt, pluginArray, returnedArray, stringsIn, withoutComments } from './php.js';
+import { arrayEntries, closingBracket, lineAt, pluginArray, pluginName, returnedArray, stringsIn, withoutComments } from './php.js';
 
 const SKIP = new Set(['.git', 'node_modules', 'vendor', 'kirby', 'content', 'media', 'assets', 'cache', 'sessions', 'accounts', 'logs']);
 const SITE_FOLDERS = ['snippets', 'templates', 'blueprints'];
@@ -257,6 +257,49 @@ export function listCollections(site) {
 	}
 
 	return collections;
+}
+
+/**
+ * @typedef {object} PluginOption
+ * @property {string} plugin the plugin's name with a dot, as its options are prefixed: `vendor.name`
+ * @property {string} key
+ * @property {string} value the code of its default
+ * @property {string} file
+ * @property {number} line
+ */
+
+/**
+ * Lists the options plugins in `site/plugins` register (`'options' => ['cache' => true]`),
+ * which the config sets as `'vendor.name.cache'` or in `'vendor.name' => [...]`
+ * @param {string} site
+ * @returns {PluginOption[]}
+ */
+export function listPluginOptions(site) {
+	const options = [];
+
+	for (const plugin of plugins(site)) {
+		const file = path.join(site, 'plugins', plugin, 'index.php');
+		const code = read(file);
+		const name = code === null ? null : pluginName(code);
+		const start = name === null ? -1 : pluginArray(code);
+		const entry = start === -1 ? undefined : arrayEntries(code, start).find(({ key }) => key === 'options');
+
+		if (entry === undefined || code[entry.valueStart] !== '[') {
+			continue;
+		}
+
+		for (const option of arrayEntries(code, entry.valueStart)) {
+			options.push({
+				plugin: name.replace('/', '.'),
+				key: option.key,
+				value: code.slice(option.valueStart, option.valueEnd).trim(),
+				file,
+				line: lineAt(code, option.keyStart),
+			});
+		}
+	}
+
+	return options;
 }
 
 /**

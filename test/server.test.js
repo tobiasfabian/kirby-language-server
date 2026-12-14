@@ -439,8 +439,8 @@ test('completes true, false and null for an option', async () => {
 	const counter = await request('textDocument/completion', { textDocument: { uri }, position: at('counter: f') });
 	assert.equal(counter[0].textEdit.range.start.character, 13);
 
-	// A string option has no literal values; null alone would fit almost every option
-	assert.deepEqual(await request('textDocument/completion', { textDocument: { uri }, position: at('label: ') }), []);
+	// A string option has no literal values (null alone would fit almost every option); a label takes translation keys
+	assert.equal((await request('textDocument/completion', { textDocument: { uri }, position: at('label: ') })).some((item) => item.label === 'null'), false);
 
 	// create: takes templates or false
 	const create = (await request('textDocument/completion', { textDocument: { uri }, position: at('create: ') })).map((item) => item.label);
@@ -794,6 +794,68 @@ test('completes the themes of an info field', async () => {
 	const items = await request('textDocument/completion', { textDocument: { uri }, position: { line: 3, character: 11 } });
 	assert.deepEqual(items.map((item) => item.label), ['info', 'positive', 'negative', 'notice', 'warning', 'passive', 'text', 'dark', 'code', 'empty', 'none']);
 	assert.equal(items[0].detail, 'default');
+});
+
+test('completes the icons of the Panel', async () => {
+	const uri = pathToFileURL(`${project}/public/site/blueprints/pages/options.yml`).href;
+	const text = 'icon: \nfields:\n  date:\n    type: date\n    icon: cal\n  icon: ';
+	send({ method: 'textDocument/didOpen', params: { textDocument: { uri, languageId: 'yaml', version: 3, text } } });
+	const complete = (line, character) => request('textDocument/completion', { textDocument: { uri }, position: { line, character } });
+
+	const top = (await complete(0, 6)).map((item) => item.label);
+	assert.ok(top.includes('page') && top.includes('kirby'));
+
+	// The default icon of a date field is marked
+	const date = await complete(4, 13);
+	assert.equal(date.find((item) => item.label === 'calendar').detail, 'default');
+	assert.deepEqual(date.find((item) => item.label === 'calendar').textEdit.range.start, { line: 4, character: 10 });
+
+	// A field called icon takes a blueprint, no icon
+	const field = (await complete(5, 8) ?? []).map((item) => item.label);
+	assert.equal(field.includes('calendar'), false);
+});
+
+test('completes translation keys in labels', async () => {
+	const uri = pathToFileURL(`${project}/public/site/blueprints/pages/options.yml`).href;
+	const text = 'title: \nfields:\n  done:\n    label: project.';
+	send({ method: 'textDocument/didOpen', params: { textDocument: { uri, languageId: 'yaml', version: 4, text } } });
+
+	// The project's keys with their text in the default language, then Kirby's
+	const items = await request('textDocument/completion', { textDocument: { uri }, position: { line: 3, character: 19 } });
+	const completed = items.find((item) => item.label === 'project.completed');
+	assert.equal(completed.detail, 'Abgeschlossen');
+	assert.deepEqual(completed.textEdit.range.start, { line: 3, character: 11 });
+	assert.ok(items.some((item) => item.sortText.startsWith('1')));
+
+	const title = await request('textDocument/completion', { textDocument: { uri }, position: { line: 0, character: 7 } });
+	assert.ok(title.some((item) => item.label === 'project'));
+});
+
+test('completes the options in config files', async () => {
+	const uri = pathToFileURL(`${project}/public/site/config/config.localhost.php`).href;
+	const lines = [
+		'<?php',
+		'return [',
+		'\t\'debug\' => true,',
+		'\t\'\',',
+		'\t\'panel\' => [',
+		'\t\t\'ins\',',
+		'\t],',
+		'\t\'site.contact\' => [\'\'],',
+		'];',
+	];
+	send({ method: 'textDocument/didOpen', params: { textDocument: { uri, languageId: 'php', version: 1, text: lines.join('\n') } } });
+
+	// The cursor before the closing quote, as editors close them
+	const complete = async (line) => (await request('textDocument/completion', { textDocument: { uri }, position: { line, character: lines[line].lastIndexOf('\'') } })).map((item) => item.label);
+
+	// Kirby's options without those already set, and the options of plugins
+	const top = await complete(3);
+	assert.ok(top.includes('thumbs') && top.includes('site.contact.cache'));
+	assert.equal(top.includes('debug'), false);
+
+	assert.ok((await complete(5)).includes('install'));
+	assert.deepEqual(await complete(7), ['cache']);
 });
 
 test('completes the keys at the top of a field partial', async () => {

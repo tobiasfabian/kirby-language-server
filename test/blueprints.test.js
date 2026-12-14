@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { blueprintFields, blueprintReferences, extend, extendsContext, fieldDefinitions, fieldProperties, fieldTypeAt, fieldReferences, fieldsetReferences, fieldTypes, listItemContext, literalValues, propertyContext, referenceAt, templateSlots, typeContext, valueContext } from '../src/blueprints.js';
+import { blueprintFields, blueprintReferences, extend, extendsContext, fieldDefinitions, fieldProperties, fieldTypeAt, fieldReferences, fieldsetReferences, fieldTypes, iconContext, iconNames, translationContext, listItemContext, literalValues, propertyContext, referenceAt, templateSlots, typeContext, valueContext } from '../src/blueprints.js';
 
 /**
  * Puts the cursor at `▮`
@@ -231,6 +231,48 @@ test('detects the value of a field’s option', () => {
 	assert.equal(at('fields:\n  title:\n    label: "Ti▮'), null);
 	assert.equal(at('tabs:\n  seo:\n    icon: ▮'), null);
 	assert.equal(at('fields:\n  title:\n    translate:▮'), null);
+});
+
+test('detects the value of an icon key', () => {
+	const at = (text) => iconContext(text.replace('▮', ''), text.indexOf('▮'));
+
+	assert.deepEqual(at('fields:\n  date:\n    type: date\n    icon: cal▮'), { prefix: 'cal', start: 41 });
+	assert.equal(at('tabs:\n  seo:\n    icon: ▮')?.prefix, '');
+	assert.equal(at('icon: "pa▮')?.prefix, 'pa');
+	assert.equal(at('sections:\n  drafts:\n    type: pages\n    image:\n      icon: ▮')?.prefix, '');
+	assert.equal(at('fields:\n  align:\n    type: toggles\n    options:\n      - value: left\n        icon: ▮')?.prefix, '');
+	assert.equal(at('options:\n  - value: left\n    icon: ▮')?.prefix, '');
+
+	// A field, column or option called icon
+	assert.equal(at('fields:\n  icon: ▮'), null);
+	assert.equal(at('fields:\n  links:\n    type: structure\n    columns:\n      icon: ▮'), null);
+	assert.equal(at('fields:\n  pick:\n    type: select\n    options:\n      icon: ▮'), null);
+	assert.equal(at('fields:\n  date:\n    icon:▮'), null);
+	assert.equal(at('fields:\n  date:\n    label: ▮'), null);
+});
+
+test('detects where a translation key may go', () => {
+	const at = (text) => translationContext(text.replace('▮', ''), text.indexOf('▮'));
+
+	assert.deepEqual(at('fields:\n  title:\n    label: project.▮'), { prefix: 'project.', start: 28 });
+	assert.equal(at('title: ▮')?.prefix, '');
+	assert.equal(at('tabs:\n  seo:\n    label: "se▮')?.prefix, 'se');
+	assert.equal(at('fields:\n  title:\n    help: ▮')?.prefix, '');
+	assert.equal(at('fields:\n  title:\n    label:\n      "*": pro▮')?.prefix, 'pro');
+	assert.equal(at('fields:\n  align:\n    type: toggles\n    options:\n      - value: left\n        text: ▮')?.prefix, '');
+
+	// A field or option called label, a language of the map, text that's no key
+	assert.equal(at('fields:\n  label: ▮'), null);
+	assert.equal(at('fields:\n  pick:\n    options:\n      label: ▮'), null);
+	assert.equal(at('fields:\n  title:\n    label:\n      en: ▮'), null);
+	assert.equal(at('fields:\n  title:\n    label: Project title▮'), null);
+	assert.equal(at('fields:\n  title:\n    type: ▮'), null);
+	assert.equal(at('fields:\n  title:\n    "*": ▮'), null);
+});
+
+test('knows the icons of the Panel', () => {
+	assert.ok(iconNames().includes('calendar'));
+	assert.ok(iconNames().includes('kirby'));
 });
 
 test('knows the literal values of a PHP type', () => {

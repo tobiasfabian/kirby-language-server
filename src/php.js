@@ -13,7 +13,7 @@ const OPEN = { '[': ']', '(': ')', '{': '}' };
  * @param {string} code
  * @param {number} index
  */
-function skipToken(code, index) {
+export function skipToken(code, index) {
 	const char = code[index];
 
 	if (char === '\'' || char === '"') {
@@ -154,6 +154,16 @@ export function pluginArray(code) {
 	}
 
 	return -1;
+}
+
+/**
+ * The name a plugin registers: `App::plugin('vendor/name', …)` or `App::plugin(name: 'vendor/name', …)`
+ * @param {string} code
+ * @returns {string | null}
+ */
+export function pluginName(code) {
+	const call = code.match(/::plugin\s*\(\s*(?:name\s*:\s*)?(['"])([\w.-]+\/[\w.-]+)\1/);
+	return call === null ? null : call[2];
 }
 
 /**
