@@ -2,7 +2,7 @@
  * Reading positions in blueprints, completion for `type:`, and `extends`.
  *
  * The server is built for Kirby 6, where sections became fields
- * (https://getkirby.com/releases/6/blueprints).
+ * (https://getkirby.com/docs/reference/panel/fields).
  */
 
 import { isMap, isPair, isScalar, isSeq, parseDocument, visit } from 'yaml';
@@ -23,13 +23,8 @@ const ALIASES = { files: 'filepicker', pages: 'pagepicker', users: 'userpicker' 
 // In these maps a string value extends a blueprint: `seo: fields/seo`
 const SHORTHAND_CONTAINERS = ['fields', 'tabs', 'sections'];
 
-// Types with a page in the field reference (https://getkirby.com/docs/reference/panel/fields)
-const DOCUMENTED = new Set([
-	'blocks', 'checkboxes', 'color', 'date', 'email', 'entries', 'files', 'gap', 'headline', 'hidden',
-	'info', 'layout', 'line', 'link', 'list', 'multiselect', 'number', 'object', 'pages', 'radio', 'range',
-	'select', 'slug', 'stats', 'structure', 'tags', 'tel', 'text', 'textarea', 'time', 'toggle', 'toggles',
-	'url', 'users', 'writer',
-]);
+// The field reference (https://getkirby.com/docs/reference/panel/fields) has a page for each type but these
+const UNDOCUMENTED = new Set(['group', 'password']);
 
 /**
  * @typedef {object} Ancestor
@@ -128,9 +123,9 @@ export function typeContext(text, offset) {
  * @returns {{ name: string, replacement?: string, docs: string }[]}
  */
 export function fieldTypes() {
-	const docs = (name) => DOCUMENTED.has(name)
-		? `https://getkirby.com/docs/reference/panel/fields/${name}`
-		: 'https://getkirby.com/releases/6/blueprints';
+	const docs = (name) => UNDOCUMENTED.has(name)
+		? 'https://getkirby.com/docs/reference/panel/fields'
+		: `https://getkirby.com/docs/reference/panel/fields/${name}`;
 
 	return [
 		...FIELD_TYPES.map((name) => ({ name, docs: docs(name) })),

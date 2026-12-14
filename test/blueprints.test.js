@@ -52,6 +52,9 @@ test('offers Kirby 6 field types with deprecated aliases', () => {
 	assert.equal(types.some(({ name }) => name === 'fields'), false);
 	assert.equal(types.find(({ name }) => name === 'pages')?.replacement, 'pagepicker');
 	assert.equal(types.find(({ name }) => name === 'text')?.docs, 'https://getkirby.com/docs/reference/panel/fields/text');
+	assert.equal(types.find(({ name }) => name === 'filelist')?.docs, 'https://getkirby.com/docs/reference/panel/fields/filelist');
+	assert.equal(types.find(({ name }) => name === 'pages')?.docs, 'https://getkirby.com/docs/reference/panel/fields/pagepicker');
+	assert.equal(types.find(({ name }) => name === 'group')?.docs, 'https://getkirby.com/docs/reference/panel/fields');
 });
 
 test('extends like Kirby: maps are merged, lists replaced', () => {
